@@ -8,21 +8,21 @@ const sections = [
     title: 'About these terms',
     body: (
       <p>
-        These terms cover your use of this website, operated by {site.legalName} of {site.address.city}, Virginia. Work we carry out on your property is governed by the written
-        estimate, proposal or service agreement you accept, which takes precedence over anything on this site.
+        These terms cover your use of this website, run by {site.legalName} of {site.address.city}, Texas. Work on your property is governed by the written quote or service
+        agreement you accept, which takes precedence over anything on this site.
       </p>
     ),
   },
   {
-    id: 'estimates',
-    title: 'Estimates and information on this site',
+    id: 'quotes',
+    title: 'Quotes and information on this site',
     body: (
       <>
         <p>
-          Descriptions of services, seasonal timing, plan inclusions and advice in the journal are general information. They are not a quote and may not suit every property.
-          Prices are given only in a written estimate after we have assessed the property.
+          Service descriptions, seasonal timing, plan inclusions and advice in our field notes are general information. They are not a quote and may not suit every property.
+          Prices are given only in a written quote after we have looked at the property.
         </p>
-        <p>Submitting an estimate request does not create a contract or reserve a slot. A booking is confirmed only when you accept a written scope and we confirm a date.</p>
+        <p>Sending a quote request does not create a contract or reserve a service day. A booking is confirmed only when you accept a written quote and we confirm a start date.</p>
       </>
     ),
   },
@@ -31,44 +31,49 @@ const sections = [
     title: 'Scheduling and weather',
     body: (
       <p>
-        Outdoor work depends on weather and ground conditions. We may move a visit to the next suitable day to avoid damaging turf, beds or hardscape bases, and will let you know when
-        we do.
+        Lawn work depends on the weather and ground conditions. We may move a visit to the next suitable day to avoid rutting wet turf or working in severe weather, and we
+        will let you know when we do.
       </p>
     ),
   },
   {
     id: 'access',
-    title: 'Property access and utilities',
+    title: 'Property access and hazards',
     body: (
       <ul>
         <li>You agree to give our crews safe access on scheduled days, and to tell us about pets, gate codes and hazards.</li>
-        <li>Please mark private lines that VA811 does not locate, such as irrigation, invisible pet fences, low-voltage lighting and private gas or power lines.</li>
-        <li>You are responsible for any HOA or architectural approvals the work requires; we will supply drawings and specifications to support your application.</li>
+        <li>Please flag sprinkler heads, low-voltage lighting, invisible pet fences and other shallow lines before aeration or bed work.</li>
+        <li>Please keep pets indoors and pick up toys, hoses and pet waste before mowing days.</li>
+        <li>You are responsible for meeting HOA rules and the City of Fort Worth watering schedule for irrigation you control.</li>
       </ul>
     ),
   },
   {
     id: 'guarantee',
-    title: 'Satisfaction and guarantees',
+    title: 'Satisfaction guarantee',
     body: (
       <p>
-        If something on a maintenance visit is not right, tell us within 48 hours and we will return to put it right. Plant warranties and hardscape workmanship guarantees, where
-        offered, are set out in writing in the relevant proposal.
+        If something on a visit isn’t right, tell us within 48 hours and we will come back and fix it. The full guarantee terms are written into your service agreement.
       </p>
     ),
   },
   {
     id: 'billing',
-    title: 'Billing',
-    body: <p>Maintenance is invoiced monthly for completed visits. Projects are invoiced in the stages written into the proposal. Payment terms appear on each invoice.</p>,
+    title: 'Billing and cancellation',
+    body: (
+      <p>
+        Weekly service is invoiced monthly for completed visits. One-off jobs are invoiced on completion. Payment terms appear on each invoice. Ongoing service can be
+        cancelled with written notice as set out in your agreement.
+      </p>
+    ),
   },
   {
     id: 'site-use',
     title: 'Using this website',
     body: (
       <p>
-        Content on this site, including text, the Supernova name and logo, is owned by {site.legalName} or used with permission. Photographs are representative stock images
-        used under the Pexels license. Please do not copy site content for commercial use without permission.
+        Content on this site, including text, the Tanya M name and logo, is owned by {site.legalName} or used with permission. Photographs are representative stock images
+        used under the Pexels license. Please don’t copy site content for commercial use without permission.
       </p>
     ),
   },
@@ -77,8 +82,8 @@ const sections = [
     title: 'Limitation of liability',
     body: (
       <p>
-        This website is provided as is. To the extent allowed by law, {site.legalName} is not liable for losses arising from use of information on this site. Nothing in these terms
-        limits liability that cannot be limited under Virginia law.
+        This website is provided as is. As far as the law allows, {site.legalName} is not liable for losses arising from use of information on this site. Nothing in these
+        terms limits liability that cannot be limited under Texas law.
       </p>
     ),
   },
@@ -87,8 +92,8 @@ const sections = [
     title: 'Governing law and changes',
     body: (
       <p>
-        These terms are governed by the laws of the Commonwealth of Virginia. We may update them from time to time; the date at the top shows the latest version. Questions?{' '}
-        <Link to="/contact">Contact us</Link>.
+        These terms are governed by the laws of the State of Texas, with venue in Tarrant County. We may update them from time to time, and the date at the top shows the
+        latest version. Questions? <Link to="/contact">Contact us</Link>.
       </p>
     ),
   },
@@ -99,8 +104,8 @@ export default function Terms() {
     <LegalPage
       title="Terms of service"
       seoTitle="Terms of Service"
-      description="Terms for using the Supernova LLC website and how estimates, scheduling, access and billing work."
-      updated="2026-12-04"
+      description="Terms for using the Tanya M LLC website, and how quotes, scheduling, property access and billing work."
+      updated="2026-12-06"
       sections={sections}
       other={{ href: '/privacy', label: 'Read the privacy policy' }}
     />

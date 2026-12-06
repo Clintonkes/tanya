@@ -3,76 +3,83 @@ import { Expand } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import Lightbox from '@/components/Lightbox';
-import { PageHead } from '@/components/ui';
+import { CtaBand, PageHero, Placeholder } from '@/components/ui';
 import { gallery, galleryCategories } from '@/data/content';
 
 export default function Gallery() {
   const [filter, setFilter] = useState('All');
-  const [open, setOpen] = useState(null);
+  const [active, setActive] = useState(null);
   const items = useMemo(() => (filter === 'All' ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
-  const count = (c) => (c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length);
+  const counts = useMemo(() => Object.fromEntries(galleryCategories.map((c) => [c, c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length])), []);
 
   return (
     <>
-      <Seo
-        title="Our Work: Lawns, Beds & Hardscape Gallery"
-        description="Photos of lawn care, planting, paver walkways, hedge shaping and seasonal cleanups from Supernova LLC, a landscaping company in Gainesville, VA."
-      />
-      <PageHead
-        label="Gallery"
+      <Seo title="Our Work" description="Lawns, shrubs, beds and cleanups: a gallery of the finish Tanya M LLC brings to yards across northwest Fort Worth." />
+      <PageHero
+        tag="Gallery"
         title="The finish, up close."
-        intro="Stripe lines, spade edges, paver joints and hedge faces. Filter by type of work and open any photo for a closer look."
-      >
-        <p className="max-w-xs text-sm text-stone lg:text-right">Representative photography for now. Supernova project photos will replace these as the portfolio is shot.</p>
-      </PageHead>
-
-      <section aria-label="Photo gallery" className="py-12 sm:py-16">
-        <div className="frame">
-          <div role="group" aria-label="Filter photos by type of work" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-            {galleryCategories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={filter === c}
-                onClick={() => setFilter(c)}
-                className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[0.9rem] font-medium transition-colors ${
-                  filter === c ? 'border-lemon bg-lemon text-graphite' : 'border-line bg-ash-2 hover:border-graphite'
-                }`}
-              >
-                {c}
-                <span className={`text-[0.7rem] ${filter === c ? 'text-graphite/70' : 'text-stone'}`}>{count(c)}</span>
-              </button>
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">
-            Showing {items.length} photos{filter !== 'All' ? ` in ${filter}` : ''}.
+        lede="Clean stripes, sharp edges, shaped shrubs and tidy beds: the standard we work to on every visit."
+        aside={
+          <p className="mt-5 text-[0.86rem] text-caliche">
+            Representative photos for now. <Placeholder>Replace with own job photos</Placeholder>
           </p>
+        }
+      />
 
-          <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {items.map((g, i) => (
-              <li key={g.id} className="mb-4 break-inside-avoid">
-                <button
-                  type="button"
-                  onClick={() => setOpen(i)}
-                  className="group relative block w-full overflow-hidden rounded-card text-left"
-                  aria-label={`Open photo: ${g.title}`}
-                >
-                  <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${g.h > g.w ? 'aspect-[3/4]' : 'aspect-[3/2]'}`} />
-                  <span className="absolute inset-x-3 bottom-3 flex flex-col justify-end rounded-2xl bg-paper/95 p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                    <span className="label-plain text-stone">{g.category}</span>
-                    <span className="mt-1 font-display text-xl">{g.title}</span>
-                  </span>
-                  <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-paper/90 text-graphite opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
-                    <Expand className="h-4 w-4" />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+      <section aria-label="Photo gallery" className="frame py-16 sm:py-20">
+        {/* Filter: a row of ticket tabs. */}
+        <div role="group" aria-label="Filter photos by category" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+          {galleryCategories.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setFilter(c)}
+              aria-pressed={filter === c}
+              className={`btn btn-sm shrink-0 ${filter === c ? 'btn-ink' : 'btn-line'}`}
+            >
+              {c}
+              <span className={`text-[0.78rem] tabular-nums ${filter === c ? 'text-ember' : 'text-sage'}`}>{counts[c]}</span>
+            </button>
+          ))}
         </div>
+        <p className="sr-only" aria-live="polite">
+          Showing {items.length} photo{items.length === 1 ? '' : 's'}
+          {filter === 'All' ? '' : ` in ${filter}`}
+        </p>
+
+        <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+          {items.map((g, i) => (
+            <li key={g.id} className="mb-4 break-inside-avoid">
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                className="ticket group relative block w-full overflow-hidden text-left"
+                aria-label={`Open photo: ${g.title}`}
+              >
+                <Img
+                  src={g.src}
+                  alt={g.alt}
+                  sizes="(min-width:1024px) 31vw, (min-width:640px) 47vw, 100vw"
+                  className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${i % 3 === 1 ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}
+                />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent p-5 pt-20 text-bone">
+                  <span>
+                    <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-caliche">{g.category}</span>
+                    <span className="mt-1 block font-display text-[1.15rem] font-bold">{g.title}</span>
+                  </span>
+                  <span className="ticket-sm grid h-10 w-10 shrink-0 place-items-center bg-ember text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <Expand className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {open !== null && <Lightbox items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
+      {active !== null && <Lightbox items={items} index={active} onClose={() => setActive(null)} onIndex={setActive} />}
+
+      <CtaBand title="Want your yard to look like this?" text="Every property starts with a free walk-through and a written quote." />
     </>
   );
 }

@@ -1,175 +1,248 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, Search } from 'lucide-react';
 import Seo from '@/components/Seo';
-import Img from '@/components/Img';
-import { Arrow, PageHead } from '@/components/ui';
+import { CtaBand, PageHero, Placeholder, Reveal } from '@/components/ui';
 import { site } from '@/config/site';
-import { photos } from '@/data/content';
 
-/** Rough compass bearing (degrees clockwise from north) of each town from Gainesville. */
-const BEARING = {
-  gainesville: 0,
-  haymarket: 300,
-  'linton-hall': 140,
-  bristow: 155,
-  catharpin: 30,
-  manassas: 95,
-  nokesville: 175,
-  centreville: 60,
-  warrenton: 235,
-  chantilly: 50,
-};
-
-const RINGS = [
-  { ring: 1, title: 'Weekly routes, every weekday', text: 'Maintenance crews are in these neighborhoods Monday to Friday. Easiest to add to a route.' },
-  { ring: 2, title: 'Set route days', text: 'Covered on fixed days each week. Maintenance, cleanups and projects.' },
-  { ring: 3, title: 'Projects by arrangement', text: 'Design-build, hardscape, commercial contracts and larger cleanups.' },
+const ZONES = [
+  { zone: 1, name: 'Weekly routes', text: 'Crews are in these neighborhoods every weekday. All services, any day that suits you.' },
+  { zone: 2, name: 'Set route days', text: 'Weekly service on fixed days of the week. All services available.' },
+  { zone: 3, name: 'By arrangement', text: 'Fertilization, aeration, cleanups and bed work, scheduled in batches.' },
 ];
 
-const SCALE = 13; // px per mile in the diagram
+/** Approximate compass bearing (degrees from north) of each area from the shop, for the schematic only. */
+const BEARING = {
+  'eagle-mountain': 318,
+  saginaw: 74,
+  'lake-worth': 192,
+  'blue-mound': 98,
+  haslet: 24,
+  azle: 262,
+  watauga: 122,
+  keller: 60,
+  alliance: 40,
+};
 
-function RangeMap({ active, onPick }) {
-  const c = 250;
+function SchematicMap() {
+  const C = 250;
+  const r = (miles) => 40 + miles * 12.5;
   return (
-    <svg viewBox="0 0 500 500" className="h-auto w-full" role="img" aria-labelledby="map-title map-desc">
-      <title id="map-title">Supernova service range around Gainesville</title>
-      <desc id="map-desc">A diagram, roughly to scale, showing service towns placed by direction and distance from Gainesville, within rings at 8, 13 and 18 miles.</desc>
-      <defs>
-        <pattern id="mowp" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-          <rect width="8" height="16" fill="#F5E04A" opacity=".35" />
-        </pattern>
-      </defs>
-      {[18, 13, 8].map((mi, i) => (
-        <g key={mi}>
-          <circle cx={c} cy={c} r={mi * SCALE} fill={i === 2 ? 'url(#mowp)' : 'none'} stroke="#DFDDD6" strokeWidth="1.2" strokeDasharray={i === 0 ? '4 6' : undefined} />
-          <text x={c + 6} y={c - mi * SCALE + 14} fill="#6E6D68" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="1.5">
-            {mi} MI
+    <figure className="ticket-lg relative bg-ink p-4 text-bone sm:p-6">
+      <svg viewBox="0 0 500 500" className="h-auto w-full" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Service area schematic</title>
+        <desc id="map-desc">
+          Concentric rings centred on the Tanya M shop in northwest Fort Worth. Inner ring: weekly routes. Middle ring: set route days. Outer ring: by arrangement.
+        </desc>
+        <defs>
+          <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)">
+            <rect width="7" height="14" fill="rgba(255,255,255,0.05)" />
+          </pattern>
+        </defs>
+        <rect width="500" height="500" fill="url(#stripes)" />
+        {[3, 2, 1].map((z) => (
+          <circle
+            key={z}
+            cx={C}
+            cy={C}
+            r={[0, r(7.5), r(12.8), r(16.4)][z]}
+            fill={z === 1 ? 'rgba(242,106,46,0.22)' : z === 2 ? 'rgba(242,106,46,0.1)' : 'rgba(242,106,46,0.04)'}
+            stroke="#F26A2E"
+            strokeOpacity={z === 1 ? 0.9 : 0.5}
+            strokeDasharray={z === 3 ? '4 6' : undefined}
+          />
+        ))}
+        {/* compass */}
+        <g fontSize="11" fill="#E3D6BD" fontFamily="Instrument Sans, sans-serif" textAnchor="middle">
+          <text x={C} y="16">N</text>
+          <text x="490" y={C + 4}>E</text>
+          <text x={C} y="496">S</text>
+          <text x="10" y={C + 4}>W</text>
+        </g>
+        {site.serviceArea
+          .filter((a) => BEARING[a.slug] !== undefined)
+          .map((a) => {
+            const rad = ((BEARING[a.slug] - 90) * Math.PI) / 180;
+            const x = C + Math.cos(rad) * r(a.miles);
+            const y = C + Math.sin(rad) * r(a.miles);
+            const label = a.name.replace(' / Far North Fort Worth', '');
+            // Labels sit outside the dot, flipping inward when they would run off the edge.
+            const right = x >= C ? x + 10 + label.length * 7.2 < 498 : x - 10 - label.length * 7.2 < 2;
+            return (
+              <g key={a.slug}>
+                <rect x={x - 4} y={y - 4} width="8" height="8" fill={a.zone === 1 ? '#F26A2E' : '#F4EFE6'} />
+                <text
+                  x={right ? x + 10 : x - 10}
+                  y={y + 4}
+                  textAnchor={right ? 'start' : 'end'}
+                  fontSize="13"
+                  fontWeight="600"
+                  fill="#F4EFE6"
+                  fontFamily="Instrument Sans, sans-serif"
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })}
+        {/* home base */}
+        <g>
+          <circle cx={C} cy={C} r="16" fill="#F26A2E" />
+          <path d={`M${C - 7} ${C + 5}V${C - 2}L${C} ${C - 8}L${C + 7} ${C - 2}V${C + 5}Z`} fill="#13201A" />
+          <text x={C} y={C + 36} textAnchor="middle" fontSize="12" fontWeight="700" fill="#F4EFE6" fontFamily="Instrument Sans, sans-serif">
+            Tanya M · 76179
           </text>
         </g>
-      ))}
-      <g stroke="#DFDDD6" strokeWidth="1">
-        <line x1={c} y1="8" x2={c} y2="492" />
-        <line x1="8" y1={c} x2="492" y2={c} />
-      </g>
-      <text x={c} y="22" textAnchor="middle" fill="#6E6D68" fontSize="12" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="600">N</text>
-      {site.serviceArea.map((a) => {
-        const rad = ((BEARING[a.slug] ?? 0) * Math.PI) / 180;
-        const x = c + Math.sin(rad) * a.miles * SCALE;
-        const y = c - Math.cos(rad) * a.miles * SCALE;
-        const on = active === a.slug;
-        const home = a.miles === 0;
-        const left = x > c + 40;
-        return (
-          <g key={a.slug} onMouseEnter={() => onPick(a.slug)} className="cursor-pointer">
-            {home ? (
-              <path d={`M${x} ${y - 13} ${x + 3} ${y - 3} ${x + 13} ${y} ${x + 3} ${y + 3} ${x} ${y + 13} ${x - 3} ${y + 3} ${x - 13} ${y} ${x - 3} ${y - 3}Z`} fill="#2C2D2A" />
-            ) : (
-              <rect x={x - 6} y={y - 6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} fill={on ? '#F5E04A' : '#FFFFFF'} stroke="#2C2D2A" strokeWidth="1.6" />
-            )}
-            <text
-              x={left ? x - 12 : x + 12}
-              y={home ? y + 30 : y + 4}
-              textAnchor={home ? 'middle' : left ? 'end' : 'start'}
-              fill={on || home ? '#2C2D2A' : '#6E6D68'}
-              fontSize={home ? 14 : 12.5}
-              fontWeight={on || home ? 700 : 500}
-              fontFamily="Plus Jakarta Sans, sans-serif"
-            >
-              {a.name}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+      </svg>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[0.78rem] text-caliche">
+        <span>Schematic, not to scale. Rings show scheduling zones, not exact boundaries.</span>
+        <Placeholder>Swap for embedded map</Placeholder>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ZipCheck() {
+  const [zip, setZip] = useState('');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const check = (e) => {
+    e.preventDefault();
+    if (!/^\d{5}$/.test(zip)) {
+      setError('Enter a 5-digit ZIP code.');
+      setResult(null);
+      return;
+    }
+    setError('');
+    const matches = site.serviceArea.filter((a) => a.zip === zip);
+    setResult({ zip, matches });
+  };
+  return (
+    <form onSubmit={check} noValidate className="ticket bg-paper p-7 sm:p-8" aria-labelledby="zip-title">
+      <h2 id="zip-title" className="text-[1.5rem] font-bold">Check your ZIP code</h2>
+      <p className="mt-2 text-[0.95rem] text-sage">Find out which scheduling zone your address falls in.</p>
+      <div className="mt-6 flex gap-2">
+        <div className="flex-1">
+          <label htmlFor="zip" className="sr-only">ZIP code</label>
+          <input
+            id="zip"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            maxLength={5}
+            value={zip}
+            onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
+            placeholder="e.g. 76179"
+            className="input"
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={error ? 'zip-error' : 'zip-result'}
+          />
+        </div>
+        <button type="submit" className="btn btn-ink">
+          <Search aria-hidden="true" /> Check
+        </button>
+      </div>
+      {error && <p id="zip-error" className="field-error">{error}</p>}
+      <div id="zip-result" aria-live="polite" className="mt-5">
+        {result &&
+          (result.matches.length ? (
+            <div className="border-l-4 border-ember bg-ember-soft p-4 text-[0.96rem]">
+              <p className="font-semibold">Good news: we cover {result.zip}.</p>
+              <p className="mt-1 text-ink/80">
+                {result.matches.map((m) => m.name).join(', ')}: {ZONES[Math.min(...result.matches.map((m) => m.zone)) - 1].name.toLowerCase()}.
+              </p>
+              <Link to="/quote" className="link mt-2 inline-block">Start a quote</Link>
+            </div>
+          ) : (
+            <div className="border-l-4 border-sage bg-caliche/50 p-4 text-[0.96rem]">
+              <p className="font-semibold">{result.zip} isn’t on our list yet.</p>
+              <p className="mt-1 text-ink/80">
+                We may still be able to help, especially with one-off jobs. <Link to="/contact" className="link">Ask us</Link> or call {site.phoneDisplay}.
+              </p>
+            </div>
+          ))}
+      </div>
+    </form>
   );
 }
 
 export default function ServiceAreas() {
-  const [active, setActive] = useState('haymarket');
-  const current = site.serviceArea.find((a) => a.slug === active);
   return (
     <>
       <Seo
-        title="Service Areas: Gainesville, Haymarket, Bristow & More"
-        description="Supernova LLC provides lawn care and landscaping in Gainesville, Haymarket, Linton Hall, Bristow, Catharpin, Manassas, Nokesville, Centreville, Warrenton and Chantilly, Virginia."
+        title="Service Areas"
+        description="Lawn care across northwest Fort Worth, Eagle Mountain, Saginaw, Lake Worth, Blue Mound, Haslet, Azle, Watauga, Keller and the Alliance area."
       />
-      <PageHead
-        label="Service areas"
-        title="Western Prince William, and a little beyond."
-        intro="Our yard is in Gainesville, so our routes radiate out from there. The closer you are, the easier it is to put you on a weekly route."
+      <PageHero
+        tag="Service areas"
+        title="Northwest Fort Worth, and the neighborhoods around it."
+        lede={`Our shop is on ${site.address.street}. Keeping routes tight means less time in the truck and more time on your lawn.`}
       />
 
-      <section aria-labelledby="range-title" className="py-16 sm:py-24">
-        <div className="frame grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 id="range-title" className="sr-only">Range diagram</h2>
-            <div className="rounded-card border border-line bg-ash-2 p-3 sm:p-6">
-              <RangeMap active={active} onPick={setActive} />
-            </div>
-            <p className="mt-3 text-xs text-stone">Diagram, roughly to scale. Distances are approximate road miles from Gainesville.</p>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="rounded-card bg-lemon-soft p-6" aria-live="polite">
-              <p className="label-plain text-stone">{current.miles === 0 ? 'Home base' : `About ${current.miles} miles out`}</p>
-              <p className="mt-2 font-display text-4xl">{current.name}, VA</p>
-              <p className="mt-3 text-graphite/80">{current.note}</p>
-            </div>
-
-            <div className="mt-12 space-y-10">
-              {RINGS.map((r) => (
-                <div key={r.ring}>
-                  <div className="flex items-baseline gap-4 border-b border-line pb-3">
-                    <span className="font-display text-3xl text-graphite">0{r.ring}</span>
-                    <div>
-                      <h3 className="font-sans text-lg font-semibold">{r.title}</h3>
-                      <p className="text-sm text-stone">{r.text}</p>
-                    </div>
-                  </div>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {site.serviceArea
-                      .filter((a) => a.ring === r.ring)
-                      .map((a) => (
-                        <li key={a.slug}>
-                          <button
-                            type="button"
-                            onClick={() => setActive(a.slug)}
-                            onFocus={() => setActive(a.slug)}
-                            aria-pressed={active === a.slug}
-                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${active === a.slug ? 'border-graphite bg-lemon text-graphite' : 'border-graphite/25 hover:border-graphite'}`}
-                          >
-                            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                            {a.name}
-                          </button>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+      <section className="frame -mt-10 grid gap-10 pb-20 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <SchematicMap />
+        </div>
+        <div className="grid content-start gap-6 lg:col-span-5 lg:pt-16">
+          <ZipCheck />
+          <ul className="grid gap-px bg-rule">
+            {ZONES.map((z) => (
+              <li key={z.zone} className="flex gap-4 bg-bone p-5">
+                <span className={`ticket-sm grid h-10 w-10 shrink-0 place-items-center font-display font-bold ${z.zone === 1 ? 'bg-ember text-ink' : z.zone === 2 ? 'bg-ink text-bone' : 'bg-caliche text-ink'}`}>
+                  {z.zone}
+                </span>
+                <span>
+                  <span className="block font-display text-[1.15rem] font-bold">{z.name}</span>
+                  <span className="text-[0.94rem] text-sage">{z.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section aria-labelledby="outside-title" className="frame pb-4">
-        <div className="on-dark relative overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
-        <Img src={photos.piedmont.src} alt={photos.piedmont.alt} sizes="100vw" className="absolute inset-0 h-full w-full opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/75 to-graphite/10" aria-hidden="true" />
-        <div className="relative px-6 py-16 sm:px-12 sm:py-24 lg:px-16">
-          <h2 id="outside-title" className="max-w-2xl text-[clamp(2.2rem,4vw,3.6rem)]">Just outside the rings?</h2>
-          <p className="mt-5 max-w-xl text-lg text-paper/85">
-            Gainesville to The Plains, Aldie or Dumfries is not far. For design-build and hardscape projects, and for neighbors who sign up together, we often travel further. Ask.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-lemon">
-              Check my address <Arrow />
-            </Link>
-            <a href={site.phoneHref} className="btn-ghost">Call {site.phoneDisplay}</a>
+      {/* Area directory grouped by zone */}
+      <section aria-labelledby="areas-title" className="bg-paper py-20 sm:py-24">
+        <div className="frame">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="tag">Area directory</p>
+              <h2 id="areas-title" className="mt-4 text-huge font-extrabold">Where you’ll see our trucks.</h2>
+            </div>
+            <p className="text-[0.9rem] text-sage">
+              Area list to be confirmed by the owner. <Placeholder>Placeholder</Placeholder>
+            </p>
           </div>
+          {ZONES.map((z) => (
+            <div key={z.zone} className="mt-12">
+              <h3 className="flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-tag text-sage">
+                Zone {z.zone} · {z.name}
+                <span className="h-px flex-1 bg-rule" aria-hidden="true" />
+              </h3>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {site.serviceArea
+                  .filter((a) => a.zone === z.zone)
+                  .map((a, i) => (
+                    <Reveal as="li" key={a.slug} delay={i * 50} className="ticket flex flex-col bg-bone p-6">
+                      <div className="flex items-start justify-between gap-3">
+                        <h4 className="font-display text-[1.25rem] font-bold leading-tight">{a.name}</h4>
+                        <MapPin className="h-5 w-5 shrink-0 text-ember-ink" aria-hidden="true" />
+                      </div>
+                      <p className="mt-1 text-[0.8rem] font-semibold text-sage">
+                        {a.miles === 0 ? 'Home base' : `≈ ${a.miles} mi`} · {a.zip}
+                      </p>
+                      <p className="mt-3 text-[0.94rem] text-ink/80">{a.note}</p>
+                    </Reveal>
+                  ))}
+              </ul>
+            </div>
+          ))}
+          <Link to="/contact" className="btn btn-line mt-12">
+            Don’t see your area? Ask us <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
         </div>
-  </div>
       </section>
+
+      <CtaBand title="In the area? Let’s look at your lawn." text="Walk-throughs are free, and you don’t need to be home." />
     </>
   );
 }

@@ -1,47 +1,61 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight, Home } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Arrow } from '@/components/ui';
-import { services } from '@/data/services';
+import { site } from '@/config/site';
+
+const LINKS = [
+  { label: 'Services', href: '/services', text: 'Six ways we look after a lawn' },
+  { label: 'Get a quote', href: '/quote', text: 'Written quote within one business day' },
+  { label: 'Service areas', href: '/service-areas', text: 'Check your ZIP code' },
+  { label: 'Field notes', href: '/blog', text: 'Lawn advice for North Texas' },
+];
 
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page not found" description="This page could not be found on the Supernova LLC website." noindex />
-      <section className="relative overflow-hidden">
-        <div className="halo pointer-events-none absolute inset-0" aria-hidden="true" />
-        {/* A lawn with one un-mown stripe: the page that got missed. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[12%] hidden w-24 -skew-x-[25deg] bg-[repeating-linear-gradient(0deg,#F5E04A_0_2px,transparent_2px_9px)] opacity-25 md:block" />
-        <div className="frame relative grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <p className="label text-stone">Error 404</p>
-            <h1 className="mt-6 text-mega">
-              We missed
-              <br />a stripe.
+      <Seo title="Page not found" description="This page could not be found on the Tanya M LLC website." noindex />
+      <section aria-labelledby="nf-title" className="on-ink relative -mt-[var(--header-h)] overflow-hidden bg-ink pt-[var(--header-h)] text-bone">
+        <div className="swath pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="frame relative grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="tag">Error 404</p>
+            <h1 id="nf-title" className="mt-6 text-mega font-extrabold">
+              This patch isn’t on <span className="text-ember">our route.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg text-graphite/80">
-              The page you are looking for is not here. It may have moved, or the link may be mistyped. Everything else on the property is in order.
+            <p className="mt-6 max-w-lg text-[1.1rem] text-caliche">
+              The page you were looking for has moved, or never existed. Everything else is freshly cut and ready. Try one of these, or head back home.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/" className="btn-lemon">
-                Back to home <Arrow />
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link to="/" className="btn btn-ember">
+                <Home aria-hidden="true" /> Back to home
               </Link>
-              <Link to="/contact" className="btn-ghost">Tell us about the broken link</Link>
+              <a href={site.phoneHref} className="btn btn-line">Call {site.phoneDisplay}</a>
             </div>
           </div>
-          <nav aria-label="Popular pages" className="self-end lg:col-span-4">
-            <p className="label-plain text-stone">Try one of these</p>
-            <ul className="mt-4 border-t border-line">
-              {[{ name: 'Request an estimate', slug: null, href: '/quote' }, ...services.slice(0, 4)].map((s) => (
-                <li key={s.name} className="border-b border-line">
-                  <Link to={s.href || `/services/${s.slug}`} className="flex items-center justify-between py-3 hover:text-stone">
-                    {s.name} <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
+          {/* The missed stripe: a lawn of mow lines with one left uncut. */}
+          <div aria-hidden="true" className="ticket-lg relative hidden aspect-square overflow-hidden lg:col-span-5 lg:block">
+            <div className="absolute inset-0 grid grid-cols-9">
+              {Array.from({ length: 9 }).map((_, i) => (
+                <div key={i} className={i === 5 ? 'bg-[repeating-linear-gradient(-55deg,#F26A2E_0_3px,transparent_3px_10px)]' : i % 2 ? 'bg-moss' : 'bg-ink-2'} />
               ))}
-            </ul>
-          </nav>
+            </div>
+            <span className="absolute inset-x-0 bottom-6 text-center font-display text-[7rem] font-extrabold leading-none text-bone/90">404</span>
+          </div>
         </div>
       </section>
+      <nav aria-label="Popular pages" className="frame py-16">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <Link to={l.href} className="ticket group flex h-full flex-col bg-paper p-6 hover:bg-caliche/60">
+                <span className="font-display text-[1.3rem] font-bold">{l.label}</span>
+                <span className="mt-1 text-[0.94rem] text-sage">{l.text}</span>
+                <ArrowRight className="mt-6 h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 }

@@ -1,117 +1,161 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Minus } from 'lucide-react';
+import { ArrowRight, Check, Minus } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Arrow, PageHead, Reveal } from '@/components/ui';
-import { planRows, plans, pricingFactors, projectPricing } from '@/data/content';
+import { CtaBand, PageHero, Placeholder, Reveal, SectionHead } from '@/components/ui';
+import { oneOffPricing, planRows, plans, pricingFactors } from '@/data/content';
 
 function Cell({ v }) {
-  if (v === true) return <><Check className="mx-auto h-5 w-5 text-graphite" aria-hidden="true" /><span className="sr-only">Included</span></>;
-  if (v === false) return <><Minus className="mx-auto h-4 w-4 text-stone/60" aria-hidden="true" /><span className="sr-only">Not included</span></>;
-  return <span className="text-sm text-graphite/85">{v}</span>;
+  if (v === true)
+    return (
+      <span className="ticket-sm mx-auto grid h-8 w-8 place-items-center bg-ember text-ink">
+        <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        <span className="sr-only">Included</span>
+      </span>
+    );
+  if (v === false)
+    return (
+      <span className="mx-auto grid h-8 w-8 place-items-center text-sage/60">
+        <Minus className="h-4 w-4" aria-hidden="true" />
+        <span className="sr-only">Not included</span>
+      </span>
+    );
+  return <span className={`text-[0.92rem] font-semibold ${v === 'Add-on' ? 'text-sage' : ''}`}>{v}</span>;
 }
 
 export default function Pricing() {
+  const groups = [...new Set(planRows.map((r) => r.group))];
   return (
     <>
       <Seo
-        title="Pricing: How Lawn Care & Landscaping Quotes Work"
-        description="How Supernova prices lawn maintenance plans and landscape projects in Gainesville, VA: what affects your quote, what each maintenance plan includes, and how projects are billed."
+        title="Pricing & Plans"
+        description="How Tanya M LLC prices lawn care in Fort Worth: what affects the price, three plans compared side by side, and how one-off jobs are quoted."
       />
-      <PageHead
-        label="Pricing"
-        title="No price list. A price for your property."
-        intro="Two lawns on the same street can take very different amounts of work. So we quote after a walk-through, put the price in writing, and hold it for the season."
+      <PageHero
+        tag="Pricing"
+        title="Priced for your yard, put in writing."
+        lede="Every quote is built from your actual lawn, measured on a walk-through, so you never pay for square footage you don’t have or extras you didn’t ask for."
       />
 
-      <section aria-labelledby="factors-title" className="py-16 sm:py-24">
-        <div className="frame">
-          <h2 id="factors-title" className="label text-stone">What shapes your quote</h2>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {/* What drives the price: split with a sample quote ticket. */}
+      <section aria-labelledby="factors-title" className="frame grid gap-12 py-20 sm:py-24 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <SectionHead id="factors-title" tag="How pricing works" title="Six things set the price." titleClass="text-big font-extrabold" />
+          <ol className="mt-10 grid gap-px bg-rule sm:grid-cols-2">
             {pricingFactors.map((f, i) => (
-              <Reveal as="li" key={f.title} delay={i * 70} className="rounded-card bg-ash-2 p-6 lg:min-h-[260px]">
-                <span className="font-display text-4xl text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 font-sans text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 text-[0.95rem] text-graphite/70">{f.text}</p>
+              <Reveal as="li" key={f.title} delay={(i % 2) * 60} className="bg-bone p-6">
+                <span className="font-display text-[0.9rem] font-bold text-ember-ink">0{i + 1}</span>
+                <h3 className="mt-2 text-[1.2rem] font-bold">{f.title}</h3>
+                <p className="mt-2 text-[0.96rem] text-sage">{f.text}</p>
               </Reveal>
             ))}
           </ol>
         </div>
+        <aside aria-label="What a quote looks like" className="lg:col-span-5">
+          <div className="ticket bg-paper p-8 lg:sticky lg:top-28">
+            <div className="flex items-center justify-between">
+              <p className="text-[0.72rem] font-semibold uppercase tracking-tag text-sage">Your written quote</p>
+              <span className="swath-ember h-2.5 w-12" aria-hidden="true" />
+            </div>
+            <p className="mt-3 font-display text-[1.5rem] font-bold leading-tight">What you’ll receive within one business day</p>
+            <div className="perf my-6" aria-hidden="true" />
+            <ul className="grid gap-3 text-[0.96rem]">
+              {[
+                'Measured turf and bed areas',
+                'Exactly what each visit includes',
+                'Visit frequency and your service day',
+                'Price per visit or per month',
+                'Optional add-ons, priced separately',
+                'Guarantee and cancellation terms',
+              ].map((x) => (
+                <li key={x} className="flex gap-3">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-ember-ink" strokeWidth={2.5} aria-hidden="true" /> {x}
+                </li>
+              ))}
+            </ul>
+            <div className="perf my-6" aria-hidden="true" />
+            <p className="text-[0.9rem] text-sage">No deposit for weekly service. You’re billed monthly for the visits completed.</p>
+          </div>
+        </aside>
       </section>
 
-      <section aria-labelledby="plans-title" className="frame py-4">
-        <div className="rounded-[2rem] bg-ash px-5 py-12 sm:rounded-[2.5rem] sm:px-12 sm:py-16 lg:px-16">
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="label text-stone">Maintenance plans</p>
-              <h2 id="plans-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Compare the three season plans.</h2>
-            </div>
-            <p className="self-end text-graphite/75 lg:col-span-5 lg:col-start-8">
-              Every plan is billed monthly for visits completed. Plan prices are set per property after the walk-through; any plan can be adjusted to fit.
+      {/* Plan comparison table */}
+      <section aria-labelledby="plans-title" className="bg-paper py-20 sm:py-24">
+        <div className="frame">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <SectionHead id="plans-title" tag="Plans" title="Three plans, side by side." className="lg:col-span-7" />
+            <p className="text-sage lg:col-span-5">
+              Prices depend on the property, so they are not listed here. Each plan is quoted per visit or per month after the walk-through.{' '}
+              <Placeholder>Owner may add “from” prices</Placeholder>
             </p>
           </div>
 
-          <div className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left">
-              <caption className="sr-only">What each Supernova maintenance plan includes</caption>
+          <div className="mt-12 overflow-x-auto pb-2">
+            <table className="w-full min-w-[44rem] border-collapse text-left">
+              <caption className="sr-only">Comparison of The Cut, The Yard and The Grounds plans</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="w-[40%] border-b border-graphite/40 pb-6 align-bottom text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-stone">Included</th>
+                  <td className="w-[38%]" />
                   {plans.map((p) => (
-                    <th key={p.id} scope="col" className={`border-b border-graphite/40 px-4 pb-6 text-center align-bottom ${p.featured ? 'bg-ash-2' : ''}`}>
-                      {p.featured && <span className="mb-3 inline-block bg-lemon px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-graphite">Most chosen</span>}
-                      <span className="block font-display text-3xl font-normal">{p.name}</span>
-                      <span className="mt-1 block text-sm font-normal text-graphite/70">{p.blurb}</span>
-                      <span className="mt-2 block text-xs font-normal text-stone">{p.best}</span>
+                    <th key={p.id} scope="col" className="px-2 pb-4 align-bottom">
+                      <div className={`ticket p-5 text-center ${p.featured ? 'on-ink bg-ink text-bone' : 'bg-bone'}`}>
+                        {p.featured && <span className="ticket-sm mb-3 inline-block bg-ember px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink">Most chosen</span>}
+                        <span className="block font-display text-[1.5rem] font-extrabold">{p.name}</span>
+                        <span className={`mt-1 block text-[0.88rem] font-normal ${p.featured ? 'text-caliche' : 'text-sage'}`}>{p.blurb}</span>
+                        <span className={`mt-3 block text-[0.78rem] font-semibold ${p.featured ? 'text-ember' : 'text-ember-ink'}`}>Best for: {p.best}</span>
+                      </div>
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {planRows.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row" className="border-b border-line py-4 pr-4 text-[0.95rem] font-normal">{r.label}</th>
-                    {r.values.map((v, i) => (
-                      <td key={plans[i].id} className={`border-b border-line px-4 py-4 text-center ${plans[i].featured ? 'bg-ash-2' : ''}`}>
-                        <Cell v={v} />
-                      </td>
-                    ))}
-                  </tr>
+                {groups.map((g) => (
+                  <Fragment key={g}>
+                    <tr>
+                      <th scope="colgroup" colSpan={4} className="pb-2 pt-8 text-[0.75rem] font-semibold uppercase tracking-tag text-sage">
+                        {g}
+                      </th>
+                    </tr>
+                    {planRows
+                      .filter((r) => r.group === g)
+                      .map((r) => (
+                        <tr key={r.label} className="border-t border-rule">
+                          <th scope="row" className="py-4 pr-4 text-[0.98rem] font-medium">{r.label}</th>
+                          {r.values.map((v, i) => (
+                            <td key={plans[i].id} className={`px-2 py-4 text-center ${plans[i].featured ? 'bg-caliche/40' : ''}`}>
+                              <Cell v={v} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                  </Fragment>
                 ))}
-                <tr>
-                  <th scope="row" className="py-6 pr-4 text-[0.95rem] font-semibold">Price</th>
-                  {plans.map((p) => (
-                    <td key={p.id} className={`px-4 py-6 text-center text-sm text-graphite/85 ${p.featured ? 'bg-ash-2' : ''}`}>Quoted per property</td>
-                  ))}
-                </tr>
               </tbody>
             </table>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-lemon">
-              Get your plan priced <Arrow />
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link to="/quote" className="btn btn-ember">
+              Get my plan quoted <ArrowRight className="arrow" aria-hidden="true" />
             </Link>
-            <Link to="/faq#billing" className="btn-ghost">Billing questions</Link>
+            <p className="text-[0.92rem] text-sage">Add-ons can be added to any plan at any time.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="proj-title" className="py-16 sm:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label text-stone">Projects</p>
-            <h2 id="proj-title" className="mt-5 text-[clamp(2rem,3.5vw,3rem)]">Fixed prices, written scopes.</h2>
-            <p className="mt-5 text-graphite/75">Design, hardscape and one-off work are priced as proposals. The price on the proposal is the price you pay unless you change the scope.</p>
-          </div>
-          <dl className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-8">
-            {projectPricing.map((p) => (
-              <div key={p.title} className="rounded-card bg-ash-2 p-6 sm:p-8">
-                <dt className="font-display text-2xl">{p.title}</dt>
-                <dd className="mt-3 text-graphite/75">{p.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      {/* One-off jobs */}
+      <section aria-labelledby="oneoff-title" className="frame grid gap-12 py-20 sm:py-24 lg:grid-cols-12">
+        <SectionHead id="oneoff-title" tag="One-off jobs" title="Not ready for a plan?" lede="Cleanups, aeration and bed work can all be booked on their own, priced per job." className="lg:col-span-4" titleClass="text-big font-extrabold" />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+          {oneOffPricing.map((o, i) => (
+            <Reveal as="li" key={o.title} delay={i * 60} className="ticket border-l-4 border-ember bg-paper p-7">
+              <h3 className="text-[1.25rem] font-bold">{o.title}</h3>
+              <p className="mt-2 text-sage">{o.text}</p>
+            </Reveal>
+          ))}
+        </ul>
       </section>
+
+      <CtaBand title="Get a real number for your yard." text="Most quotes come back the next business day. Quotes and walk-throughs are always free." />
     </>
   );
 }

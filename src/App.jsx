@@ -10,6 +10,7 @@ const ServiceDetail = lazy(() => import('@/pages/ServiceDetail'));
 const Pricing = lazy(() => import('@/pages/Pricing'));
 const Gallery = lazy(() => import('@/pages/Gallery'));
 const ServiceAreas = lazy(() => import('@/pages/ServiceAreas'));
+const Testimonials = lazy(() => import('@/pages/Testimonials'));
 const Faq = lazy(() => import('@/pages/Faq'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const BlogPost = lazy(() => import('@/pages/BlogPost'));
@@ -22,7 +23,7 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 function PageFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
-      <span className="sn-loader" aria-hidden="true" />
+      <span className="tm-loader" aria-hidden="true" />
       <span className="sr-only">Loading page…</span>
     </div>
   );
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="pricing" element={page(<Pricing />)} />
         <Route path="gallery" element={page(<Gallery />)} />
         <Route path="service-areas" element={page(<ServiceAreas />)} />
+        <Route path="testimonials" element={page(<Testimonials />)} />
         <Route path="faq" element={page(<Faq />)} />
         <Route path="blog" element={page(<Blog />)} />
         <Route path="blog/:slug" element={page(<BlogPost />)} />

@@ -3,7 +3,7 @@ import { sized, srcSet } from '@/lib/img';
 
 /**
  * Lazy, responsive photo. If an image ever fails to load it is swapped for a
- * branded mowing-stripe panel, so the layout never shows a broken image.
+ * branded swath panel, so the layout never shows a broken image.
  */
 export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
   const [failed, setFailed] = useState(false);
@@ -14,7 +14,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         style={style}
-        className={`halo-soft bg-ash ${className}`}
+        className={`swath-bone bg-caliche ${className}`}
       />
     );
   }
@@ -31,7 +31,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : undefined}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-ash-2 object-cover ${className}`}
+      className={`bg-caliche object-cover ${className}`}
     />
   );
 }

@@ -11,9 +11,11 @@ export default function Layout() {
       <LocalBusinessSchema />
       <ScrollManager />
       <Header />
-      {/* Keyed on the path so each route plays the page transition. */}
+      {/* Keyed on the path so each route plays the page transition: a swath sweeps across the top. */}
       <main id="main" tabIndex={-1} key={pathname} className="relative flex-1 outline-none">
-        <div aria-hidden="true" className="band-lemon pointer-events-none fixed inset-x-0 top-0 z-[55] h-1 origin-left animate-wipe" />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-1.5 overflow-hidden">
+          <div className="swath-ember h-full w-full animate-sweep" />
+        </div>
         <div className="animate-enter">
           <Outlet />
         </div>

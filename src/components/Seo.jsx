@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { site } from '@/config/site';
+import { services } from '@/data/services';
 import { absoluteUrl, SITE_URL } from '@/lib/paths';
 
 const DAY = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' };
@@ -8,7 +9,7 @@ const DAY = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 
 /** Per-page title, description, canonical, Open Graph and optional JSON-LD. */
 export default function Seo({ title, description, image, type = 'website', jsonLd, noindex = false }) {
   const { pathname } = useLocation();
-  const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | Lawn Care & Landscaping in Gainesville, VA`;
+  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Lawn Care in Northwest Fort Worth, TX`;
   const url = absoluteUrl(pathname);
   const ogImage = image || `${SITE_URL}/og-image.png`;
   return (
@@ -39,6 +40,7 @@ export function LocalBusinessSchema() {
   const data = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'LandscapingBusiness'],
+    legalName: site.legalName,
     '@id': `${SITE_URL}/#business`,
     name: site.name,
     description: site.description,
@@ -56,7 +58,9 @@ export function LocalBusinessSchema() {
       addressCountry: a.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-    areaServed: site.serviceArea.map((s) => ({ '@type': 'City', name: `${s.name}, VA` })),
+    areaServed: site.serviceArea.map((s) => ({ '@type': 'Place', name: `${s.name}, TX` })),
+    priceRange: '$$',
+    makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE_URL}/services/${s.slug}` } })),
     openingHoursSpecification: site.hours
       .filter((h) => h.open)
       .map((h) => ({

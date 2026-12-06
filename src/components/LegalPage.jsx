@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo from './Seo';
-import { Ph } from './ui';
+import { PageHero, Placeholder } from './ui';
 import { formatDate } from '@/lib/date';
 
 /** Shared frame for the privacy and terms pages: contents rail + article. */
@@ -8,34 +8,35 @@ export default function LegalPage({ title, seoTitle, description, updated, secti
   return (
     <>
       <Seo title={seoTitle} description={description} />
-      <header className="border-b border-line">
-        <div className="frame pb-12 pt-14 sm:pt-20">
-          <p className="label text-stone">Legal</p>
-          <h1 className="mt-6 text-[clamp(2.6rem,6vw,5rem)]">{title}</h1>
-          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-stone">
-            Last updated <time dateTime={updated}>{formatDate(updated)}</time>
-            <Ph>Have a qualified professional review before launch</Ph>
+      <PageHero
+        tag="Legal"
+        title={title}
+        aside={
+          <p className="flex flex-wrap items-center gap-3 text-[0.95rem] text-caliche">
+            Last updated <time dateTime={updated} className="font-semibold text-bone">{formatDate(updated)}</time>
+            <Placeholder>Have a qualified professional review before launch</Placeholder>
           </p>
-        </div>
-      </header>
-      <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+        }
+      />
+      <div className="frame grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
         <nav aria-label="On this page" className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28">
-            <p className="label-plain text-stone">On this page</p>
-            <ol className="mt-4 space-y-2 text-sm">
+          <div className="ticket bg-paper p-6 lg:sticky lg:top-28">
+            <p className="tag">On this page</p>
+            <ol className="mt-5 grid gap-2.5 text-[0.93rem]">
               {sections.map((s, i) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="flex gap-3 hover:text-stone">
-                    <span className="text-stone">{String(i + 1).padStart(2, '0')}</span>
+                  <a href={`#${s.id}`} className="flex gap-3 hover:text-ember-ink">
+                    <span className="tabular-nums text-sage">{String(i + 1).padStart(2, '0')}</span>
                     {s.title}
                   </a>
                 </li>
               ))}
             </ol>
-            <Link to={other.href} className="link-u mt-8 inline-block text-sm">{other.label}</Link>
+            <div className="perf my-5" aria-hidden="true" />
+            <Link to={other.href} className="link text-[0.93rem]">{other.label}</Link>
           </div>
         </nav>
-        <article className="prose-sn lg:col-span-8 lg:col-start-5">
+        <article className="prose-tm lg:col-span-8 lg:col-start-5">
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="scroll-mt-28">
               <h2>{s.title}</h2>

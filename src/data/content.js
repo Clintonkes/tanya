@@ -1,44 +1,63 @@
 import { pexels } from '@/lib/img';
+import { site } from '@/config/site';
 
-/* ── Photography ────────────────────────────────────────────────────────────
- * Representative Pexels photography, each ID checked to resolve and to show
- * what its alt text says. Replace with Supernova job photos when available.
+/*
+ * Site copy and data for Tanya M LLC. Photos are representative stock from
+ * Pexels until the owner supplies photos of finished jobs; each gallery item
+ * is labelled as such.
  */
+
+/* ── Shared imagery ──────────────────────────────────────────────────────── */
 export const photos = {
   hero: { src: pexels(259588), alt: 'Stone-fronted house set back behind a broad, even lawn and a curving driveway' },
-  golden: { src: pexels(6728926), alt: 'Low view of a mower crossing sunlit grass, the operator’s legs and boots in frame' },
-  piedmont: { src: pexels(2042161), alt: 'Sun setting over rolling pasture and a white barn behind a wooden fence' },
-  fern: { src: pexels(1072179), alt: '' },
-  sod: { src: pexels(5231239), alt: 'Hand holding a small square of fresh turf over a green lawn' },
+  mowerLow: { src: pexels(6728926), alt: 'Low view of a mower crossing sunlit grass, the operator’s legs and boots in frame' },
+  prairie: { src: pexels(2042161), alt: 'Sun setting over rolling pasture and a white barn behind a wooden fence' },
+  pool: { src: pexels(8143675), alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house' },
   consult: { src: pexels(7728078), alt: 'Two people talking in a back yard, one pointing out a spot across the lawn' },
-  autumnHouse: { src: pexels(1029599), alt: 'White cottage with a picket fence and a lawn scattered with autumn leaves' },
+  fenceTrim: { src: pexels(1453499), alt: 'Man trimming grass along a fence line beside flowering shrubs' },
+  drive: { src: pexels(1974596), alt: 'Modern white house with a wide paved driveway framed by young trees and lawn' },
+  turf: { src: pexels(5231239), alt: 'Hand holding a small square of fresh turf over a green lawn' },
 };
 
-export const galleryCategories = ['All', 'Lawns', 'Beds & planting', 'Hardscape', 'Hedges', 'Cleanups'];
+/* ── Gallery ─────────────────────────────────────────────────────────────── */
+export const galleryCategories = ['All', 'Mowing', 'Shrubs', 'Beds', 'Cleanups'];
 
 export const gallery = [
-  { id: 'stripes', src: pexels(280222), category: 'Lawns', title: 'Front lawn, two-direction stripe', place: 'Representative photo', alt: 'Bright, evenly striped front lawn in front of a white house under a blue sky', w: 3, h: 2 },
-  { id: 'walk', src: pexels(5997993), category: 'Hardscape', title: 'Brick walk to the front door', place: 'Representative photo', alt: 'Brick paver walkway leading across a green lawn to the front door of a new home', w: 3, h: 2 },
-  { id: 'hedge', src: pexels(38936349), category: 'Hedges', title: 'Hand-finished hedge face', place: 'Representative photo', alt: 'Gardener in workwear shaping a dense green hedge with long-handled shears', w: 3, h: 2 },
-  { id: 'estate', src: pexels(259588), category: 'Lawns', title: 'Estate lawn and drive', place: 'Representative photo', alt: 'Stone-fronted house set back behind a broad, even lawn and a curving driveway', w: 3, h: 2 },
-  { id: 'planting', src: pexels(7728082), category: 'Beds & planting', title: 'New bed, planted to plan', place: 'Representative photo', alt: 'Gloved hands firming soil around young plants set into a freshly prepared bed', w: 3, h: 2 },
-  { id: 'leaves', src: pexels(9620215), category: 'Cleanups', title: 'First fall leaf pass', place: 'Representative photo', alt: 'Worker in a red jacket using a backpack blower to clear fallen leaves from a yard', w: 3, h: 2 },
-  { id: 'drive', src: pexels(1974596), category: 'Hardscape', title: 'Clean drive, framed by trees', place: 'Representative photo', alt: 'Modern white house with a wide paved driveway framed by young trees and lawn', w: 2, h: 3 },
-  { id: 'shears', src: pexels(38936344), category: 'Hedges', title: 'Flat-top shear', place: 'Representative photo', alt: 'Hands guiding orange-handled hedge shears across a flat-topped hedge', w: 3, h: 2 },
-  { id: 'soil', src: pexels(1301856), category: 'Beds & planting', title: 'Amending heavy clay', place: 'Representative photo', alt: 'Trowel lifting a scoop of dark, crumbly soil above a planted garden bed', w: 3, h: 2 },
-  { id: 'pool', src: pexels(8143675), category: 'Lawns', title: 'Poolside lawn and specimen tree', place: 'Representative photo', alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house', w: 3, h: 2 },
-  { id: 'trim', src: pexels(1453499), category: 'Cleanups', title: 'Fence-line trim', place: 'Representative photo', alt: 'Man trimming grass along a fence line beside flowering shrubs', w: 3, h: 2 },
-  { id: 'dusk', src: pexels(186077), category: 'Beds & planting', title: 'Foundation beds at dusk', place: 'Representative photo', alt: 'Two-storey house at dusk with a lawn and planted foundation beds lit by porch lights', w: 3, h: 2 },
-  { id: 'blower', src: pexels(20805905), category: 'Cleanups', title: 'Wooded-lot leaf removal', place: 'Representative photo', alt: 'Leaves flying from a blower as a worker clears a wooded garden', w: 3, h: 2 },
-  { id: 'mower', src: pexels(4162011), category: 'Lawns', title: 'Sharp blade, high cut', place: 'Representative photo', alt: 'Red walk-behind mower resting on a dense, freshly cut lawn', w: 3, h: 2 },
+  { id: 'stripes', src: pexels(280222), category: 'Mowing', title: 'Two-direction stripe, front lawn', alt: 'Bright, evenly striped front lawn in front of a white house under a blue sky' },
+  { id: 'stone', src: pexels(259588), category: 'Mowing', title: 'Wide frontage, curving drive', alt: 'Stone-fronted house set back behind a broad, even lawn and a curving driveway' },
+  { id: 'hedge', src: pexels(38936349), category: 'Shrubs', title: 'Hand-finished hedge face', alt: 'Gardener in workwear shaping a dense green hedge with long-handled shears' },
+  { id: 'planting', src: pexels(7728082), category: 'Beds', title: 'New bed, planted to plan', alt: 'Gloved hands firming soil around young plants set into a freshly prepared bed' },
+  { id: 'leaves', src: pexels(9620215), category: 'Cleanups', title: 'First fall leaf pass', alt: 'Worker in a red jacket using a backpack blower to clear fallen leaves from a yard' },
+  { id: 'pool', src: pexels(8143675), category: 'Mowing', title: 'Poolside lawn, specimen tree', alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house' },
+  { id: 'shears', src: pexels(38936344), category: 'Shrubs', title: 'Flat-top shear to a line', alt: 'Hands guiding orange-handled hedge shears across a flat-topped hedge' },
+  { id: 'dusk', src: pexels(186077), category: 'Beds', title: 'Foundation beds at dusk', alt: 'Two-storey house at dusk with a lawn and planted foundation beds lit by porch lights' },
+  { id: 'trim', src: pexels(1453499), category: 'Cleanups', title: 'Fence-line trim', alt: 'Man trimming grass along a fence line beside flowering shrubs' },
+  { id: 'mower', src: pexels(4162011), category: 'Mowing', title: 'Sharp blade, clean cut', alt: 'Red walk-behind mower resting on a dense, freshly cut lawn' },
+  { id: 'soil', src: pexels(1301856), category: 'Beds', title: 'Amending heavy clay', alt: 'Trowel lifting a scoop of dark, crumbly soil above a planted garden bed' },
+  { id: 'blower', src: pexels(20805905), category: 'Cleanups', title: 'Wooded-lot leaf removal', alt: 'Leaves flying from a blower as a worker clears a wooded garden' },
 ];
 
 /* ── Process ─────────────────────────────────────────────────────────────── */
 export const process = [
-  { no: '01', title: 'Walk the grounds', text: 'We meet you on the property, measure, and listen. Twenty to forty minutes, no charge for maintenance estimates.' },
-  { no: '02', title: 'Written scope', text: 'You get a written scope and price within two business days. Every bed, edge and visit spelled out.' },
-  { no: '03', title: 'Same crew, set day', text: 'Your property goes on a fixed route day with the same crew, so they learn its quirks.' },
-  { no: '04', title: 'Notes after every visit', text: 'A short note when something needs your attention, so small problems stay small.' },
+  { no: '01', title: 'Tell us about the yard', text: 'Call, or send the quote form. Your address, your grass type if you know it, and what is bothering you about the lawn.' },
+  { no: '02', title: 'We walk it', text: 'We measure turf and beds, check soil and irrigation coverage, and note anything that needs attention. You don’t need to be home.' },
+  { no: '03', title: 'Written quote', text: 'You get a clear, itemized quote within one business day: what is included, how often, and the price per visit or per month.' },
+  { no: '04', title: 'Your service day', text: 'You get a regular service day and crew. After every visit we send a short note, with photos when something needs your attention.' },
+];
+
+/* ── Testimonials ────────────────────────────────────────────────────────── */
+/**
+ * PLACEHOLDERS. No reviews have been supplied yet, and the site must not show
+ * invented ones. Replace each `quote`, `name` and `area` with a verified
+ * client review (with permission) and set `placeholder: false`.
+ */
+export const testimonials = [
+  { id: 't1', placeholder: true, service: 'Mowing & edging', area: 'Eagle Mountain', name: '[Client first name, last initial]', quote: '[Verified client review goes here. Ask a weekly-mowing client what changed after the first month: the edges, the consistency, the communication.]' },
+  { id: 't2', placeholder: true, service: 'Fertilization programs', area: 'Saginaw', name: '[Client first name, last initial]', quote: '[Verified client review goes here. A before-and-after story from a fertilization client works well: thin patches, yellowing, and how the lawn looked a season later.]' },
+  { id: 't3', placeholder: true, service: 'Seasonal cleanups', area: 'Lake Worth', name: '[Client first name, last initial]', quote: '[Verified client review goes here. Storm or leaf cleanups make good stories: how quickly the crew came out and what the yard looked like afterwards.]' },
+  { id: 't4', placeholder: true, service: 'Shrub & hedge trimming', area: 'Haslet', name: '[Client first name, last initial]', quote: '[Verified client review goes here. Ideally about shrubs pulled back off the house, or crape myrtles shaped rather than topped.]' },
+  { id: 't5', placeholder: true, service: 'Flower beds & mulch', area: 'Northwest Fort Worth', name: '[Client first name, last initial]', quote: '[Verified client review goes here. Mention bed edges, mulch, or seasonal color that made it through August.]' },
+  { id: 't6', placeholder: true, service: 'Aeration & top-dressing', area: 'Azle', name: '[Client first name, last initial]', quote: '[Verified client review goes here. Water soaking in instead of running off, and turf that thickened in.]' },
 ];
 
 /* ── FAQ (grouped) ───────────────────────────────────────────────────────── */
@@ -47,142 +66,160 @@ export const faqGroups = [
     id: 'getting-started',
     title: 'Getting started',
     items: [
-      { q: 'How do I get a price?', a: 'Use the estimate request form or call (571) 247-5677. For maintenance we can often price from your address and a few answers; for design, hardscape and larger cleanups we walk the property first. Estimates are free.' },
-      { q: 'Which areas do you cover?', a: 'Gainesville, Haymarket, Linton Hall and Bristow are on weekly routes every weekday. Catharpin, Manassas, Nokesville and Centreville are covered on set route days, and we take projects in Warrenton and Chantilly by arrangement. See the service areas page for details.' },
-      { q: 'Do I need to be home for the walk-through?', a: 'For maintenance estimates, no; leave gates unlocked and tell us about pets. For design and hardscape we would like you there, because the conversation is half the design.' },
-      { q: 'Is there a contract?', a: 'Maintenance runs as a season agreement you can cancel with written notice. Projects are fixed-price proposals with a written scope. Commercial contracts are set per property.' },
+      { q: 'How do I get a quote?', a: `Use the quote form or call ${site.phoneDisplay}. For weekly mowing we can often price from your address and a few answers. For fertilization programs, aeration and bigger cleanups, we walk the property first. Quotes are free and come back in writing within one business day.` },
+      { q: 'Do I need to be home for the walk-through?', a: 'No. Leave side gates unlocked and let us know about pets, locked gates or anything we should avoid. If you’d like to walk it with us, we’re happy to set a time.' },
+      { q: 'Which areas do you cover?', a: 'Northwest Fort Worth, Eagle Mountain, Saginaw and Lake Worth are on weekly routes every weekday. Blue Mound, Haslet, Azle and Watauga are covered on set route days. Keller and the Alliance area are by arrangement. The service areas page has the full list.' },
+      { q: 'Is there a contract?', a: 'Weekly service runs on a simple season agreement you can cancel with written notice. One-off jobs such as cleanups and aeration are quoted and billed per job.' },
     ],
   },
   {
     id: 'lawn-care',
-    title: 'Lawn care',
+    title: 'Lawn care in North Texas',
     items: [
-      { q: 'How short do you cut?', a: 'Tall fescue, the most common lawn here, is kept at three and a half to four inches through summer. Cutting higher shades the soil, holds moisture and crowds out crabgrass.' },
-      { q: 'When is the best time to seed?', a: 'Late August through early October. The soil is still warm, nights are cooling and weeds are slowing down. Spring seeding works, but summer heat often kills young fescue before it roots.' },
-      { q: 'Do you apply fertilizer or weed control?', a: 'Pre-emergent in beds is part of bed care. Turf fertilizer and weed-control programs depend on licensing; the owner will confirm what Supernova applies directly and what is subcontracted.' },
+      { q: 'How short do you cut my grass?', a: 'It depends on the grass. Bermuda is kept around 1 to 2 inches, St. Augustine around 3 to 4 inches, and Zoysia in between. We raise the deck a notch in the worst of the summer heat to help the lawn hold moisture.' },
+      { q: 'Should I scalp my lawn in spring?', a: 'Bermuda, yes. Once the risk of a hard freeze has passed, usually in March, scalping clears the dormant thatch so the lawn greens up faster. St. Augustine should never be scalped. Our field note on scalping covers it step by step.' },
+      { q: 'Why is my lawn yellow even though it gets fertilized?', a: 'Many northwest Fort Worth lawns sit on alkaline clay over limestone. At that pH, iron becomes hard for grass to take up, so lawns yellow even when nitrogen is fine. A soil test confirms it, and the fix is usually iron and soil care rather than more fertilizer.' },
+      { q: 'Do you apply weed control?', a: 'Weed control is part of our fertilization programs. In Texas, applying herbicides for hire requires Texas Department of Agriculture licensing, and that work is done under the applicable license. [Owner to confirm license details.]' },
+      { q: 'How often should I water?', a: 'Deeply and infrequently: about an inch a week in summer, in one or two waterings on your assigned days, early in the morning. Fort Worth limits outdoor watering days and bans daytime watering in the warm months, so check the city’s current schedule.' },
     ],
   },
   {
-    id: 'projects',
-    title: 'Design & hardscape',
+    id: 'visits',
+    title: 'Visits & weather',
     items: [
-      { q: 'How far ahead should I book a patio?', a: 'Spring fills first. Booking a design in winter usually secures an April or May build. Fall is a good, quieter window for both hardscape and planting.' },
-      { q: 'Who handles HOA approval?', a: 'You submit the application, since it has to come from the homeowner, and we supply the drawing, plant list and product specifications most architectural review boards ask for.' },
-      { q: 'Do you call Miss Utility before digging?', a: 'Yes. Every excavation starts with a VA811 ticket, and we wait for the marks before breaking ground.' },
+      { q: 'What happens if it rains on my service day?', a: 'We mow as soon as the ground is firm enough not to rut, usually the next day. If rain shifts your visit, we let you know by text or email.' },
+      { q: 'Do you service in winter?', a: 'Yes. Dormant lawns slow down, so weekly service moves to every other week from roughly December to February. Those visits cover leaves, beds and trimming, and any freeze cleanup is added as needed.' },
+      { q: 'Will the same crew come each time?', a: 'Wherever possible, yes. Your property has a regular service day and a regular crew, so they learn the gates, pets and sprinkler heads.' },
     ],
   },
   {
     id: 'billing',
-    title: 'Scheduling & billing',
+    title: 'Billing & guarantee',
     items: [
-      { q: 'How is maintenance billed?', a: 'Monthly, for the visits completed that month. Projects are billed in stages written into the proposal.' },
-      { q: 'What payment methods do you take?', a: 'Payment methods are confirmed on your invoice. Ask when you book if you need a specific method.' },
-      { q: 'What if I am not happy with a visit?', a: 'Tell us within 48 hours and we will come back and put it right. The workmanship guarantee terms are written into your agreement.' },
+      { q: 'How am I billed?', a: 'Weekly service is billed monthly for the visits completed. One-off jobs are billed when complete. Accepted payment methods are listed on your invoice.' },
+      { q: 'What if I’m not happy with a visit?', a: 'Tell us within 48 hours and we’ll come back and fix it, at no charge. The guarantee terms are written into your service agreement. [Owner to confirm guarantee terms.]' },
+      { q: 'Do you charge for quotes?', a: 'No. Quotes and walk-throughs are free, and there is no obligation to book.' },
     ],
   },
 ];
 
 /* ── About ───────────────────────────────────────────────────────────────── */
 export const values = [
-  { title: 'Cut high, edge hard', text: 'The small technical habits, like blade height and a true edge, are what make a property look kept. We do not skip them to fit another stop in.' },
-  { title: 'The same faces', text: 'Your property gets a regular crew on a regular day. People who know which gate sticks and where the dog likes to dig.' },
-  { title: 'Plant for here', text: 'Clay soil, humid summers, hard frosts and deer. We plant and prune for Northern Virginia, not for a catalogue.' },
-  { title: 'Say it in writing', text: 'Scopes, prices and schedules are written down before work starts, so expectations are the same on both sides.' },
+  { title: 'Right for the grass you have', text: 'Bermuda, St. Augustine and Zoysia each need something different. Mowing heights, feeding and timing are set for your lawn, not one setting for every yard.' },
+  { title: 'Finished by hand', text: 'Edges cut, walks blown clean, gates closed. These small finishing steps are what make a lawn look looked after, and we never skip them to fit in another stop.' },
+  { title: 'Careful with water', text: 'North Texas summers are long and water is limited. We advise on watering schedules, mulch to the right depth, and plant for the heat.' },
+  { title: 'Put in writing', text: 'Quotes, schedules and guarantees are written down before any work starts. We tell you what we noticed, even when it is not something we sell.' },
 ];
 
 /* ── Pricing ─────────────────────────────────────────────────────────────── */
 export const pricingFactors = [
-  { title: 'Turf area & terrain', text: 'Square footage matters, but so do slopes, ditches and how many obstacles there are to trim around.' },
-  { title: 'Bed length & detail', text: 'Linear feet of bed edge, the number of shrubs, and how much hand work the planting needs.' },
-  { title: 'Visit frequency', text: 'Weekly visits cost less per visit than every other week, because the grass is never overgrown.' },
-  { title: 'Access & haul-away', text: 'Gate widths, steep drives and how much debris has to be hauled off site.' },
-  { title: 'Materials', text: 'For projects: mulch type and volume, plant sizes, paver line and base depth.' },
+  { title: 'Turf area', text: 'Measured square footage of mowable lawn, front and back. Bigger lawns cost more per visit, but less per square foot.' },
+  { title: 'Obstacles & terrain', text: 'Slopes, drainage swales, playsets, tree rings and long fence lines all add trimming time.' },
+  { title: 'Grass & condition', text: 'Overgrown or long-neglected lawns need a catch-up cut first. After that, weekly service stays steady.' },
+  { title: 'Visit frequency', text: 'Weekly visits cost less each than every other week, because the grass never gets ahead of the mower.' },
+  { title: 'Beds & shrubs', text: 'Linear feet of bed edge, number of shrubs, and how much hand-weeding the beds need.' },
+  { title: 'Haul-away', text: 'Leaf volume, storm debris and clippings that need to leave the property.' },
 ];
 
-/** Plan comparison. Prices are deliberately not published: each property is quoted after a walk-through. */
+/**
+ * Plan comparison. Prices are not published: every property is quoted after a
+ * walk-through. [Owner may add "from" prices here.]
+ */
 export const plans = [
-  { id: 'kept', name: 'Kept', blurb: 'The lawn, handled weekly.', best: 'Smaller lots and townhomes' },
-  { id: 'estate', name: 'Estate', blurb: 'Lawn and beds on one schedule.', best: 'Most single-family homes', featured: true },
-  { id: 'grounds', name: 'Grounds', blurb: 'The whole property, all year.', best: 'Large lots, acreage, HOAs' },
+  { id: 'cut', name: 'The Cut', blurb: 'Weekly mowing, done properly.', best: 'Small lots, townhomes, rentals' },
+  { id: 'yard', name: 'The Yard', blurb: 'Lawn, feeding and beds on one plan.', best: 'Most Fort Worth homes', featured: true },
+  { id: 'grounds', name: 'The Grounds', blurb: 'Every part of the property, all year.', best: 'Acre lots, lake homes, HOAs' },
 ];
 
 export const planRows = [
-  { label: 'Weekly mowing, trimming, edging, blow-off', values: [true, true, true] },
-  { label: 'Visit notes on problems spotted', values: [true, true, true] },
-  { label: 'Spring cleanup', values: [false, true, true] },
-  { label: 'Spring bed refresh with mulch', values: [false, true, true] },
-  { label: 'Monthly bed weeding', values: [false, true, true] },
-  { label: 'Hedge & shrub shaping', values: ['Add-on', '1 visit', '2–3 visits'] },
-  { label: 'Fall leaf removal', values: ['Add-on', '1 pass', '2–3 passes'] },
-  { label: 'Fall bed refresh', values: [false, false, true] },
-  { label: 'Winter property checks', values: [false, false, true] },
-  { label: 'Priority scheduling for projects', values: [false, false, true] },
+  { group: 'Lawn', label: 'Weekly mowing, edging, trimming & blow-off', values: [true, true, true] },
+  { group: 'Lawn', label: 'Visit notes with photos', values: [true, true, true] },
+  { group: 'Lawn', label: 'Fertilization program', values: ['Add-on', '5 rounds', '6 rounds'] },
+  { group: 'Lawn', label: 'Spring scalp (Bermuda)', values: ['Add-on', true, true] },
+  { group: 'Lawn', label: 'Core aeration', values: ['Add-on', 'Add-on', 'Yearly'] },
+  { group: 'Beds & shrubs', label: 'Monthly bed weeding', values: [false, true, true] },
+  { group: 'Beds & shrubs', label: 'Mulch refresh', values: [false, '1× a year', '2× a year'] },
+  { group: 'Beds & shrubs', label: 'Shrub & hedge trimming', values: ['Add-on', '2 visits', '4 visits'] },
+  { group: 'Seasonal', label: 'Fall leaf removal', values: ['Add-on', '1 pass', 'As needed'] },
+  { group: 'Seasonal', label: 'Post-storm debris pickup', values: [false, 'Add-on', 'Included'] },
+  { group: 'Seasonal', label: 'Priority scheduling', values: [false, false, true] },
 ];
 
-export const projectPricing = [
-  { title: 'Landscape design & installation', text: 'Design fee quoted separately; installation priced as a fixed proposal once the plan is approved.' },
-  { title: 'Hardscape & pavers', text: 'Fixed-price proposal with drawing and written scope. Staged payments tied to milestones.' },
-  { title: 'One-off cleanups', text: 'Priced per job after a look at the property, or from photos for straightforward work.' },
-  { title: 'Commercial grounds', text: 'Monthly contract priced to a written scope and site map; bid packages welcome.' },
+export const oneOffPricing = [
+  { title: 'Seasonal cleanups', text: 'Priced per job after a look at the property, or from photos for straightforward work.' },
+  { title: 'Aeration & top-dressing', text: 'Priced by turf area, with top-dressing and leveling quoted as options.' },
+  { title: 'Bed refresh & mulch', text: 'Priced by bed area and mulch volume, with plants quoted by size and count.' },
+  { title: 'First cut on overgrown lawns', text: 'A one-time catch-up price before weekly service starts.' },
 ];
 
-/* ── Journal ─────────────────────────────────────────────────────────────── */
+/* ── Field notes (blog) ──────────────────────────────────────────────────── */
 export const posts = [
   {
-    slug: 'aerate-overseed-tall-fescue-northern-virginia',
-    title: 'Aerating and overseeding tall fescue in Northern Virginia',
-    dek: 'Why late summer is the window, what the machine actually does, and the four weeks after seeding that decide whether it works.',
-    date: '2026-08-18',
+    slug: 'scalping-bermuda-north-texas',
+    title: 'Scalping Bermuda in North Texas: when, how low, and what comes next',
+    dek: 'A spring scalp is the fastest way to a green Bermuda lawn. Do it at the wrong time and a late freeze can set it back. Here is how to get the timing right in Fort Worth.',
+    date: '2026-02-16',
     read: '6 min read',
-    tag: 'Lawn care',
-    image: pexels(5231239),
-    alt: 'Hand holding a small square of fresh turf over a green lawn',
+    tag: 'Spring',
+    image: pexels(4162011),
+    alt: 'Red walk-behind mower resting on a dense, freshly cut lawn',
     body: [
-      { t: 'p', text: 'Most lawns in Gainesville, Haymarket and Bristow are tall fescue. It is a cool-season grass: it grows hardest in spring and fall and sulks through July and August. It also does not spread much on its own, so thin patches stay thin unless you add seed. That is why the late-summer aerate-and-overseed is the single most useful thing you can do for a fescue lawn here.' },
-      { t: 'h2', text: 'Why late August to early October' },
-      { t: 'p', text: 'New fescue needs warm soil to germinate and cool air to grow. Late summer gives you both. Seed sown in this window has two full months to root before frost and another cool spring to thicken before its first summer. Spring seeding can work, but young grass often meets July heat before its roots are deep enough to survive it.' },
-      { t: 'p', text: 'Crabgrass is also slowing down by September, so the new seed is not competing with it for light and water.' },
-      { t: 'h2', text: 'What core aeration actually does' },
-      { t: 'p', text: 'Our clay soils compact under foot traffic, mowers and summer storms. A core aerator pulls finger-sized plugs out of the soil, which opens room for air, water and roots and gives new seed a protected pocket to land in. Leave the plugs on the lawn. They break down within a couple of weeks and return soil to the surface.' },
-      { t: 'ul', items: ['Aerate when the soil is moist, a day or two after rain or a deep watering. Dry clay will not let the tines in.', 'Mark irrigation heads, invisible fence lines and shallow cables before the machine goes over them.', 'Make two passes in different directions on compacted areas.'] },
-      { t: 'h2', text: 'Seed: what and how much' },
-      { t: 'p', text: 'Use a blend of turf-type tall fescue cultivars rather than a single variety, so one disease does not take the whole lawn. Check the label for weed seed and "other crop" content; good seed lists both near zero. As a rough guide:' },
-      { t: 'table', head: ['Lawn condition', 'Typical rate'], rows: [['Thin but mostly covered', 'About 3–4 lb per 1,000 sq ft'], ['Patchy, 30–50% bare', 'About 5–6 lb per 1,000 sq ft'], ['Bare soil, new lawn', 'Follow the label for new seeding, often 6–8 lb']] },
-      { t: 'p', text: 'Spread half the seed in one direction and half at right angles so you do not end up with stripes of bare soil.' },
-      { t: 'h2', text: 'The four weeks that decide it' },
-      { t: 'ol', items: ['Keep the top half-inch of soil damp. That usually means short, light waterings once or twice a day for the first two to three weeks, not one long soak.', 'Hold off mowing until the new grass is about four inches tall, then cut with a sharp blade at the high setting.', 'Keep leaves off. A single wet layer of oak leaves can smother seedlings in a few days, so plan your first leaf pass early.', 'Do not apply a standard crabgrass pre-emergent in fall over new seed; it stops grass seed germinating too.'] },
-      { t: 'blockquote', text: 'Seed is cheap compared to the water and patience it needs. Most failed overseeding jobs fail because the seedbed dried out in week two.' },
-      { t: 'h2', text: 'When to call someone' },
-      { t: 'p', text: 'If more than half the lawn is bare, if there is standing water after rain, or if the same patches die back every summer, the fix may be grading, drainage or a soil problem rather than more seed. That is worth a look before you spend money on another bag.' },
+      { t: 'p', text: 'Every spring, Bermuda lawns across Fort Worth come out of winter straw-colored and matted. Underneath that brown layer, the grass is waiting for warm soil and sunlight. Scalping means mowing the dormant lawn much lower than usual and bagging the debris. It removes that brown blanket so the sun warms the soil sooner, and the lawn greens up evenly and early.' },
+      { t: 'h2', text: 'Which lawns to scalp' },
+      { t: 'ul', items: ['Bermuda: yes. It spreads by runners above and below ground and recovers quickly.', 'Zoysia: a lighter version. Drop the height a notch or two and bag the clippings, but do not go to the dirt.', 'St. Augustine: never. Its runners sit on the surface, and scalping removes the parts it needs to recover.', 'Buffalograss and native mixes: generally no. Mow at a normal height and leave them be.'] },
+      { t: 'h2', text: 'Timing: after the last hard freeze' },
+      { t: 'p', text: 'In the Fort Worth area, the average last freeze falls in mid to late March, but late cold snaps happen. Scalp too early and you strip off the insulation just as a freeze arrives. Waiting until the lawn shows its first green at the base is a reliable signal: the grass is ready to grow, and the worst of the cold is usually past.' },
+      { t: 'blockquote', text: 'The calendar is a guide. The lawn tells you when it’s ready: look for the first green shoots at the base.' },
+      { t: 'h2', text: 'How low to go' },
+      { t: 'table', head: ['Grass', 'Scalp height', 'Normal summer height'], rows: [['Common or hybrid Bermuda', 'About ½ to 1 inch', '1 to 2 inches'], ['Zoysia', 'Drop one notch from normal', '1 to 2½ inches'], ['St. Augustine', 'Do not scalp', '3 to 4 inches']] },
+      { t: 'p', text: 'Lower the deck in steps over two passes rather than all at once, and bag everything. Leaving the debris on the lawn defeats the purpose. Expect a lot of it: a typical front yard can fill several bags.' },
+      { t: 'h2', text: 'What to do right after' },
+      { t: 'ol', items: ['Leave the fertilizer for now. Feed once the lawn is at least half green, usually mid to late April. Early nitrogen mostly feeds the weeds.', 'Check your pre-emergent timing. If spring pre-emergent hasn’t gone down yet, it should go down around now, before soil temperatures reach the mid-50s for long.', 'Water only if the spring has been very dry. Dormant Bermuda needs little water.', 'Raise the mower back to its normal height as the lawn fills in, then mow weekly so you never cut more than a third of the blade.'] },
+      { t: 'h2', text: 'Common mistakes we see' },
+      { t: 'ul', items: ['Scalping St. Augustine because the neighbor’s Bermuda was scalped.', 'Scalping in February during a warm spell, then losing ground to an early-March freeze.', 'Skipping the bag, which leaves a layer of debris that blocks the sun.', 'Fertilizing the same weekend as the scalp.'] },
+      { t: 'p', text: 'If your Bermuda lawn stays patchy into May after a good scalp, the cause is usually underneath: compacted clay, shade from trees that have grown in, or uneven irrigation coverage. Aeration and a sprinkler-coverage check are the next things to look at.' },
     ],
   },
   {
-    slug: 'mulch-depth-timing-volcano-problem',
-    title: 'Mulch done right: depth, timing and the volcano problem',
-    dek: 'How much mulch your beds really need, when to put it down, and why the mounds around so many local trees do more harm than good.',
-    date: '2026-03-09',
-    read: '5 min read',
-    tag: 'Beds & planting',
-    image: pexels(1301856),
-    alt: 'Trowel lifting a scoop of dark, crumbly soil above a planted garden bed',
+    slug: 'watering-lawns-fort-worth-summer',
+    title: 'Watering a Fort Worth lawn through summer without wasting a drop',
+    dek: 'Deep, early and infrequent. Here is how much water a North Texas lawn needs, how to check your sprinklers, and how to work within the city’s watering rules.',
+    date: '2026-06-08',
+    read: '7 min read',
+    tag: 'Summer',
+    image: pexels(8143675),
+    alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house',
     body: [
-      { t: 'p', text: 'Every spring the same scene plays out across Prince William County: trucks of fresh mulch, beds topped up for the season, and tree trunks buried in brown cones a foot high. Mulch is one of the best things you can do for a planting bed. Too much of it, in the wrong place, is one of the worst.' },
-      { t: 'h2', text: 'What mulch is for' },
-      { t: 'ul', items: ['Holding moisture in the soil through hot, dry spells.', 'Keeping soil temperature steadier through freeze and thaw.', 'Shading out weed seeds so fewer germinate.', 'Slowly adding organic matter to heavy clay as it breaks down.'] },
-      { t: 'h2', text: 'The right depth is two to three inches' },
-      { t: 'p', text: 'That is total depth, including whatever is left from last year. Below two inches, weeds push through. Above three or four, water and air struggle to reach the roots, and many shrubs start rooting up into the mulch itself, where they dry out in summer.' },
-      { t: 'p', text: 'Before you add anything, push a finger down into the bed. If there are already two inches of mulch, rake it to loosen and refresh the colour, and only top up the thin spots.' },
-      { t: 'h2', text: 'The volcano problem' },
-      { t: 'p', text: 'Mulch piled against a trunk holds moisture against bark that is not built to stay wet. Over time that invites rot, insects and rodents, and can encourage girdling roots that circle and strangle the tree. Keep mulch pulled back a few inches from the trunk so the root flare, where the trunk widens at the base, stays visible.' },
-      { t: 'blockquote', text: 'Mulch should look like a donut around a tree, not a volcano.' },
-      { t: 'h2', text: 'When to mulch' },
-      { t: 'table', head: ['Timing', 'Why'], rows: [['Late March to April', 'Soil has started to warm; mulch then holds moisture into summer and blocks early weeds.'], ['October', 'A light top-up insulates roots before winter and tidies beds after the leaves are cleared.'], ['Avoid mid-summer', 'Heavy new layers on dry soil can shed water instead of letting it soak in.']] },
-      { t: 'h2', text: 'Which mulch' },
-      { t: 'p', text: 'Double-shredded hardwood knits together and stays put on slopes. Dyed mulches hold their colour longer through the season. Pine fines and pine bark suit acid-loving plants like azaleas and rhododendrons. Whatever you choose, cut a clean edge first so the mulch has a lip to sit behind and does not wash onto the lawn in the first storm.' },
-      { t: 'h2', text: 'If your beds are already too deep' },
-      { t: 'p', text: 'Pull some off. Removing old layers is real labour, but it is the only fix for beds that have been topped up every year for a decade. Do it before adding anything new, and you will likely need less fresh mulch than you expect.' },
+      { t: 'p', text: 'July and August decide which lawns survive in North Texas. Heat above 100°F, wind and clay soil that cracks when it dries all pull water out fast. The lawns that stay green are not always the ones that get the most water. They are the ones watered deeply, at the right time, with sprinklers that put the water where it is needed.' },
+      { t: 'h2', text: 'How much: about an inch a week' },
+      { t: 'p', text: 'Most established warm-season lawns do well on about one inch of water a week in peak summer, rain included. Apply it in one or two deep waterings rather than a little every day. Deep watering trains roots to grow down where the soil stays cooler. Frequent shallow watering keeps them near the surface, where they bake.' },
+      { t: 'h2', text: 'The tuna-can test' },
+      { t: 'p', text: 'Most people have no idea how much water their system puts down. Put a few empty shallow cans, such as tuna cans or rain gauges, around each zone. Run the zone for 15 minutes and measure the depth in each can.' },
+      { t: 'ul', items: ['Multiply that depth to work out how long each zone needs to deliver half an inch, or a full inch.', 'If one can has twice as much as another, coverage is uneven. Look for a clogged nozzle, a tilted head or a head blocked by grass or shrubs.', 'Spray heads and rotor heads put down water at very different rates, so time each zone separately.'] },
+      { t: 'h2', text: 'Clay soil: cycle and soak' },
+      { t: 'p', text: 'Heavy clay takes water in slowly. If you run a zone for 30 minutes straight, much of it runs down the gutter. Split the run time into two or three short cycles about an hour apart. Each cycle soaks in before the next starts. Most controllers have a cycle-and-soak setting.' },
+      { t: 'blockquote', text: 'If water is running down your driveway, you are not watering the lawn. You are watering the street.' },
+      { t: 'h2', text: 'When: early morning' },
+      { t: 'p', text: 'Water between about 4 and 8 a.m. Less is lost to evaporation and wind, and the grass dries off during the day, which limits fungal disease. Evening watering leaves turf wet overnight, which helps brown patch and other diseases take hold in St. Augustine.' },
+      { t: 'h2', text: 'Working within Fort Worth’s rules' },
+      { t: 'p', text: 'The City of Fort Worth limits automatic sprinkler watering to assigned days each week and prohibits watering during the hottest part of the day in the warm months. Day assignments and drought stages change, so check the city’s current schedule rather than relying on last year’s. Hand-watering, drip and soaker hoses usually have more flexible rules.' },
+      { t: 'h2', text: 'Signs your lawn needs water' },
+      { t: 'table', head: ['What you see', 'What it means'], rows: [['Footprints that stay pressed in', 'Grass blades have lost turgor: water on the next allowed day'], ['Blue-gray tint, curled or folded blades', 'Early drought stress'], ['Straw-colored patches in the same spots each year', 'Usually a coverage gap or compacted soil, not too little water overall']] },
+      { t: 'h2', text: 'Let it rest if you need to' },
+      { t: 'p', text: 'Bermuda can go dormant in a severe drought and recover when rain returns. Giving it about half an inch every two to three weeks keeps the crowns alive without trying to keep it green. St. Augustine is less forgiving, so prioritize water there if you have both.' },
+      { t: 'p', text: 'Raising the mowing height, keeping mower blades sharp and keeping a two-to-three-inch layer of mulch in beds all reduce how much water the yard needs. They are small changes, but they help most in August.' },
     ],
   },
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);
+
+/* ── The North Texas lawn year (home + services pages) ───────────────────── */
+export const lawnYear = [
+  { months: 'Jan – Feb', season: 'Dormant', work: ['Leaf and bed tidy-ups', 'Shrub and crape myrtle shaping', 'Spring pre-emergent, late February'] },
+  { months: 'Mar', season: 'Wake-up', work: ['Scalp Bermuda after the last hard freeze', 'Spring cleanup', 'Weekly mowing resumes'] },
+  { months: 'Apr – May', season: 'Green-up', work: ['First feeding once the lawn is half green', 'Mulch refresh and spring color', 'Aeration window opens'] },
+  { months: 'Jun – Aug', season: 'Heat', work: ['Mower raised a notch', 'Lighter summer feeding', 'Sprinkler coverage checks'] },
+  { months: 'Sep – Oct', season: 'Recovery', work: ['Fall pre-emergent', 'Fall feeding', 'Fall color in beds'] },
+  { months: 'Nov – Dec', season: 'Wind-down', work: ['Leaf removal passes', 'Every-other-week service', 'Freeze prep for beds'] },
+];

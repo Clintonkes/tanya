@@ -1,5 +1,5 @@
 /**
- * Supernova LLC: single source of truth.
+ * Tanya M LLC: single source of truth.
  * Business details, brand colours, fonts, navigation and form settings all
  * live here. tailwind.config.js and vite.config.js import this file as well,
  * so a change here flows through the whole site (plus sitemap and JSON-LD) on
@@ -7,119 +7,133 @@
  */
 
 export const site = {
-  name: 'Supernova LLC',
-  shortName: 'Supernova',
-  legalName: 'Supernova LLC',
-  industry: 'Lawn care & landscaping',
-  tagline: 'Grounds kept to an estate standard',
-  promise: 'Lawns, beds and stonework kept with the care of a private estate.',
+  name: 'Tanya M LLC',
+  shortName: 'Tanya M',
+  legalName: 'Tanya M LLC',
+  industry: 'Lawn care',
+  tagline: 'North Texas lawns, kept with intent',
+  promise: 'Lawn care for Fort Worth homes, planned around heat, clay and the way your yard is actually used.',
   description:
-    'Supernova LLC is a lawn care and landscaping company in Gainesville, Virginia: weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and paver work, hedge shaping, seasonal cleanups and commercial grounds care across western Prince William County.',
+    'Tanya M LLC is a lawn care company in northwest Fort Worth, Texas: weekly mowing and edging, fertilization programs, aeration, shrub and hedge trimming, flower bed and mulch care, and seasonal cleanups for homes around Eagle Mountain, Saginaw, Lake Worth and Haslet.',
 
-  phone: '+1 (571) 247-5677',
-  phoneDisplay: '(571) 247-5677',
-  phoneHref: 'tel:+15712475677',
+  phone: '+1 (682) 202-3577',
+  phoneDisplay: '(682) 202-3577',
+  phoneHref: 'tel:+16822023577',
 
-  email: 'supernovaxl@proton.me',
+  email: 'tanyamllc@proton.me',
   get emailHref() {
     return `mailto:${this.email}`;
   },
 
   address: {
-    street: '7501 Godfrey St Apt 301',
-    city: 'Gainesville',
-    region: 'VA',
-    postal: '20155-4804',
+    street: '6521 Sierra Madre Dr',
+    city: 'Fort Worth',
+    region: 'TX',
+    postal: '76179',
     country: 'US',
-    county: 'Prince William County',
+    county: 'Tarrant County',
   },
-  // Approximate centre of Gainesville, VA 20155. Used for JSON-LD geo only.
-  geo: { lat: 38.7957, lng: -77.6139 },
-  timeZone: 'America/New_York',
+  // Approximate centre of ZIP 76179. Used for JSON-LD geo only.
+  geo: { lat: 32.8746, lng: -97.4189 },
+  timeZone: 'America/Chicago',
 
+  /**
+   * Opening hours. PLACEHOLDER: the brief left hours blank, so these are a
+   * sensible default for a Texas lawn crew (early starts to beat the heat).
+   * The owner should confirm them.
+   */
   hours: [
-    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '08:00', close: '18:00', value: '8:00 am – 6:00 pm' },
-    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '09:00', close: '14:00', value: '9:00 am – 2:00 pm' },
+    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '18:00', value: '7:00 am – 6:00 pm' },
+    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '13:00', value: '8:00 am – 1:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
 
   /**
-   * Service area. Distances are approximate road miles from Gainesville.
-   * ring 1 = weekly routes, ring 2 = weekly routes on set days, ring 3 = projects.
+   * Service area. PLACEHOLDER: the brief left this blank, so it is drawn
+   * around the shop on Sierra Madre Dr. Distances are approximate road miles.
+   * zone 1 = weekly routes, zone 2 = weekly routes on set days, zone 3 = by arrangement.
    */
   serviceArea: [
-    { name: 'Gainesville', slug: 'gainesville', miles: 0, ring: 1, note: 'Home base. Maintenance crews are on Gainesville streets every weekday.' },
-    { name: 'Haymarket', slug: 'haymarket', miles: 4, ring: 1, note: 'Weekly routes, HOA communities and larger lots off Route 15.' },
-    { name: 'Linton Hall', slug: 'linton-hall', miles: 5, ring: 1, note: 'Weekly maintenance, bed care and paver patios.' },
-    { name: 'Bristow', slug: 'bristow', miles: 7, ring: 1, note: 'Weekly maintenance and landscape installs in newer neighborhoods.' },
-    { name: 'Catharpin', slug: 'catharpin', miles: 6, ring: 2, note: 'Acreage mowing, fence-line trimming and seasonal cleanups.' },
-    { name: 'Manassas', slug: 'manassas', miles: 9, ring: 2, note: 'Residential and commercial grounds on scheduled route days.' },
-    { name: 'Nokesville', slug: 'nokesville', miles: 11, ring: 2, note: 'Larger properties, hedges and fall leaf removal.' },
-    { name: 'Centreville', slug: 'centreville', miles: 12, ring: 2, note: 'Maintenance routes and commercial frontages.' },
-    { name: 'Warrenton', slug: 'warrenton', miles: 14, ring: 3, note: 'Design-build projects, hardscape and estate cleanups by arrangement.' },
-    { name: 'Chantilly', slug: 'chantilly', miles: 17, ring: 3, note: 'Commercial grounds contracts and landscape projects.' },
+    { name: 'Northwest Fort Worth', slug: 'northwest-fort-worth', miles: 0, zone: 1, zip: '76179', note: 'Home base. Crews are on Marine Creek, Boat Club and Bowman Roberts streets every weekday.' },
+    { name: 'Eagle Mountain', slug: 'eagle-mountain', miles: 4, zone: 1, zip: '76179', note: 'Lake-area lots, sloped yards and larger frontages off Boat Club Rd.' },
+    { name: 'Saginaw', slug: 'saginaw', miles: 5, zone: 1, zip: '76131', note: 'Weekly mowing and edging, shrub trimming and bed refreshes.' },
+    { name: 'Lake Worth', slug: 'lake-worth', miles: 6, zone: 1, zip: '76135', note: 'Weekly routes plus spring and fall cleanups near the lake.' },
+    { name: 'Blue Mound', slug: 'blue-mound', miles: 8, zone: 2, zip: '76131', note: 'Scheduled route days for mowing and seasonal service.' },
+    { name: 'Haslet', slug: 'haslet', miles: 10, zone: 2, zip: '76052', note: 'Acre-plus lots, fence-line trimming and fertilization programs.' },
+    { name: 'Azle', slug: 'azle', miles: 11, zone: 2, zip: '76020', note: 'Larger properties, hedges and leaf removal on set days.' },
+    { name: 'Watauga', slug: 'watauga', miles: 12, zone: 2, zip: '76148', note: 'Weekly maintenance and aeration on route days.' },
+    { name: 'Keller', slug: 'keller', miles: 15, zone: 3, zip: '76248', note: 'Fertilization programs, aeration and cleanups by arrangement.' },
+    { name: 'Alliance / Far North Fort Worth', slug: 'alliance', miles: 14, zone: 3, zip: '76177', note: 'Newer neighborhoods: first-season lawn programs and bed installs.' },
   ],
 
   announcement: {
-    text: 'Fall aeration, overseeding and leaf removal routes are filling for Gainesville and Haymarket.',
-    linkLabel: 'Reserve a slot',
+    text: 'Spring scalping, pre-season aeration and first fertilizer rounds are being scheduled for northwest Fort Worth.',
+    linkLabel: 'Hold a spot',
     href: '/quote',
   },
 
-  /** Brand palette: white, ash, graphite and lemon. Tailwind utilities use these names. */
+  /** Brand palette. Tailwind utilities use these names (bg-ink, text-ember…). */
   colors: {
-    paper: '#FFFFFF', // white canvas
-    ash: '#ECEBE6', // warm ash surface
-    graphite: '#2C2D2A', // charcoal ash: text and dark panels
-    stone: '#6B6A64', // muted ash text (AA on white and ash)
-    lemon: '#F5E04A', // the bold accent
+    ink: '#13201A', // mesquite ink: text and dark panels
+    bone: '#F4EFE6', // limestone: the canvas
+    caliche: '#E3D6BD', // caliche sand: secondary surface
+    sage: '#56635A', // muted text (AA on bone and paper)
+    ember: '#F26A2E', // the bold accent (use ink text on it)
   },
 
   fonts: {
-    display: 'Fraunces',
-    body: 'Plus Jakarta Sans',
+    display: 'Bricolage Grotesque',
+    body: 'Instrument Sans',
     googleHref:
-      'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
   },
 
-  /** Primary navigation (overlay menu, numbered). */
+  /** Primary navigation (floating bar on desktop, drawer on smaller screens). */
   nav: [
-    { label: 'Services', href: '/services', note: 'Seven disciplines, one crew' },
-    { label: 'Our work', href: '/gallery', note: 'Lawns, beds and stone' },
-    { label: 'Pricing', href: '/pricing', note: 'How quotes are built' },
-    { label: 'Service areas', href: '/service-areas', note: 'Western Prince William and beyond' },
-    { label: 'About', href: '/about', note: 'Who looks after your grounds' },
-    { label: 'Journal', href: '/blog', note: 'Seasonal notes for Virginia yards' },
-    { label: 'Contact', href: '/contact', note: 'Ask a question' },
+    { label: 'Services', href: '/services', note: 'Six ways we look after a lawn' },
+    { label: 'Pricing', href: '/pricing', note: 'How a quote is built' },
+    { label: 'Our work', href: '/gallery', note: 'Lawns, beds and cleanups' },
+    { label: 'Reviews', href: '/testimonials', note: 'What clients tell us' },
+    { label: 'Areas', href: '/service-areas', note: 'Northwest Fort Worth and nearby' },
+    { label: 'About', href: '/about', note: 'Who looks after your yard' },
+    { label: 'Field notes', href: '/blog', note: 'Lawn advice for North Texas' },
   ],
 
   footerNav: [
     {
-      heading: 'Company',
-      links: [
-        { label: 'About Supernova', href: '/about' },
-        { label: 'Our work', href: '/gallery' },
-        { label: 'Journal', href: '/blog' },
-      ],
-    },
-    {
-      heading: 'Grounds care',
+      heading: 'Lawn care',
       links: [
         { label: 'All services', href: '/services' },
         { label: 'Pricing', href: '/pricing' },
         { label: 'Service areas', href: '/service-areas' },
+        { label: 'Our work', href: '/gallery' },
+      ],
+    },
+    {
+      heading: 'Company',
+      links: [
+        { label: 'About Tanya M', href: '/about' },
+        { label: 'Client reviews', href: '/testimonials' },
+        { label: 'Field notes', href: '/blog' },
         { label: 'FAQ', href: '/faq' },
       ],
     },
     {
-      heading: 'Start here',
+      heading: 'Get in touch',
       links: [
-        { label: 'Request an estimate', href: '/quote' },
+        { label: 'Get a quote', href: '/quote' },
         { label: 'Contact', href: '/contact' },
         { label: 'Privacy policy', href: '/privacy' },
         { label: 'Terms of service', href: '/terms' },
       ],
     },
+  ],
+
+  /** Social profiles. PLACEHOLDER: replace href values once accounts exist. */
+  socials: [
+    { label: 'Facebook', href: 'https://www.facebook.com/', placeholder: true },
+    { label: 'Instagram', href: 'https://www.instagram.com/', placeholder: true },
+    { label: 'Nextdoor', href: 'https://nextdoor.com/', placeholder: true },
   ],
 
   formSettings: {
@@ -134,27 +148,27 @@ export const site = {
     // Render's free tier can take a while to wake; tell the visitor after this long.
     slowNoticeMs: 6000,
     minMessageLength: 15,
-    referencePrefix: 'SNV',
-    replyPromise: 'Every message is read by a person at Supernova and answered within one business day.',
+    referencePrefix: 'TM',
+    replyPromise: 'A real person at Tanya M reads every message and replies within one business day.',
   },
 
   /** Trust signals. Everything marked placeholder must be confirmed by the owner. */
   trust: [
     { key: 'insured', label: 'Licensed & insured', detail: 'Certificate of insurance on request', placeholder: true },
-    { key: 'guarantee', label: 'Workmanship guarantee', detail: 'Owner to confirm terms', placeholder: true },
-    { key: 'years', label: '[X] years in Prince William', detail: 'Owner to confirm', placeholder: true },
+    { key: 'guarantee', label: 'Re-cut guarantee', detail: 'Owner to confirm terms', placeholder: true },
+    { key: 'years', label: '[X] years in Fort Worth', detail: 'Owner to confirm', placeholder: true },
     { key: 'stars', label: '[X.X] ★ client rating', detail: 'Link verified reviews', placeholder: true },
   ],
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
-    // one build works on https://clintonkes.github.io/supernova/ and at the
-    // root of a custom domain.
-    repoBase: 'supernova',
-    githubUrl: 'https://clintonkes.github.io/supernova',
+    // one build works on https://clintonkes.github.io/tanya/ and at the root
+    // of the custom domain.
+    repoBase: 'tanya',
+    githubUrl: 'https://clintonkes.github.io/tanya',
     // Custom domain. Canonical URLs, Open Graph, sitemap and CNAME use it;
     // the CUSTOM_DOMAIN repo variable overrides it at build.
-    domain: 'https://supernovacare.org',
+    domain: 'https://tanyallc.org',
   },
 };
 
@@ -163,20 +177,20 @@ export const routes = [
   '/',
   '/about',
   '/services',
-  '/services/weekly-lawn-maintenance',
-  '/services/landscape-design-installation',
-  '/services/bed-care-mulching',
-  '/services/hardscape-pavers',
-  '/services/hedge-shrub-shaping',
+  '/services/mowing-edging',
+  '/services/fertilization-programs',
+  '/services/aeration-topdressing',
+  '/services/shrub-hedge-trimming',
+  '/services/flower-beds-mulch',
   '/services/seasonal-cleanups',
-  '/services/commercial-grounds',
   '/pricing',
   '/gallery',
   '/service-areas',
+  '/testimonials',
   '/faq',
   '/blog',
-  '/blog/aerate-overseed-tall-fescue-northern-virginia',
-  '/blog/mulch-depth-timing-volcano-problem',
+  '/blog/scalping-bermuda-north-texas',
+  '/blog/watering-lawns-fort-worth-summer',
   '/quote',
   '/contact',
   '/privacy',

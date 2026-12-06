@@ -1,24 +1,45 @@
+import { useId } from 'react';
+
 /**
- * Supernova mark: a lemon disc (the burst of light) with a graphite
- * eight-ray nova at its centre. Original artwork; also public/favicon.svg.
+ * Tanya M monogram: a ticket-cut square whose "T" crossbar is cut from
+ * diagonal mow stripes (the swath) and whose stem ends in a blade angle.
  */
-export function LogoMark({ className = 'h-10 w-10' }) {
+export function Mark({ className = 'h-10 w-10', tone = 'ember' }) {
+  const id = useId().replace(/:/g, '');
+  const fill = tone === 'ember' ? '#F26A2E' : tone === 'ink' ? '#13201A' : '#F4EFE6';
+  const ink = tone === 'ink' ? '#F4EFE6' : '#13201A';
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#F5E04A" />
-      <circle cx="32" cy="32" r="30" fill="none" stroke="#2C2D2A" strokeOpacity=".12" strokeWidth="1.5" />
-      <path d="M32 9 35.4 28.6 55 32 35.4 35.4 32 55 28.6 35.4 9 32 28.6 28.6Z" fill="#2C2D2A" />
-      <path d="M32 20 33.6 30.4 44 32 33.6 33.6 32 44 30.4 33.6 20 32 30.4 30.4Z" fill="#2C2D2A" transform="rotate(45 32 32)" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={`bar-${id}`}>
+          <rect x="13" y="14" width="38" height="10" />
+        </clipPath>
+      </defs>
+      <path d="M10 0H54A10 10 0 0 0 64 10V54A10 10 0 0 0 54 64H10A10 10 0 0 0 0 54V10A10 10 0 0 0 10 0Z" fill={fill} />
+      <g clipPath={`url(#bar-${id})`} fill={ink}>
+        {[7, 16, 25, 34, 43].map((x) => (
+          <path key={x} d={`M${x} 24 ${x + 6} 14H${x + 13}L${x + 7} 24Z`} />
+        ))}
+      </g>
+      <path d="M27 27H37V45L27 51Z" fill={ink} />
     </svg>
   );
 }
 
-export default function Logo({ className = '', tone = 'dark' }) {
+/** Full lockup: mark + wordmark. `stacked` puts the descriptor under the name. */
+export default function Logo({ onInk = false, compact = false, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark className="h-10 w-10 shrink-0" />
-      <span className={`font-display text-[1.5rem] leading-none tracking-[-0.01em] ${tone === 'light' ? 'text-paper' : 'text-graphite'}`}>
-        Supernova <span className="font-sans text-[0.8rem] font-semibold uppercase tracking-[0.18em] opacity-70">LLC</span>
+      <Mark className={compact ? 'h-9 w-9' : 'h-11 w-11'} />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display text-[1.45rem] font-extrabold tracking-[-0.03em] ${onInk ? 'text-bone' : 'text-ink'}`}>
+          Tanya&nbsp;M
+        </span>
+        {!compact && (
+          <span className={`mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.22em] ${onInk ? 'text-caliche' : 'text-sage'}`}>
+            Lawn care · LLC
+          </span>
+        )}
       </span>
     </span>
   );

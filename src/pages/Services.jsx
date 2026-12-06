@@ -1,114 +1,123 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Minus } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { Arrow, Icon, PageHead, Reveal } from '@/components/ui';
+import { CtaBand, PageHero, Reveal, SectionHead, ServiceIcon } from '@/components/ui';
 import { services } from '@/data/services';
-import { absoluteUrl } from '@/lib/paths';
-import { site } from '@/config/site';
+import { lawnYear } from '@/data/content';
 
-const NEEDS = [
-  { need: 'The lawn needs cutting every week and I do not want to think about it', slug: 'weekly-lawn-maintenance' },
-  { need: 'My beds are full of weeds and the edges have disappeared', slug: 'bed-care-mulching' },
-  { need: 'The builder’s planting is tired, sparse or dying', slug: 'landscape-design-installation' },
-  { need: 'I want a patio, or my walkway has sunk and heaved', slug: 'hardscape-pavers' },
-  { need: 'Shrubs are covering the windows and the hedge is shapeless', slug: 'hedge-shrub-shaping' },
-  { need: 'There are leaves everywhere and the lawn is underneath them', slug: 'seasonal-cleanups' },
-  { need: 'I manage an HOA, office or retail property', slug: 'commercial-grounds' },
-];
+/** Which services are active in which part of the lawn year (index into lawnYear). */
+const ACTIVE = {
+  'mowing-edging': [1, 2, 3, 4, 5],
+  'fertilization-programs': [0, 2, 3, 4],
+  'aeration-topdressing': [2, 3],
+  'shrub-hedge-trimming': [0, 2, 4],
+  'flower-beds-mulch': [2, 4],
+  'seasonal-cleanups': [0, 1, 5],
+};
 
 export default function Services() {
-  const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
   return (
     <>
       <Seo
-        title="Lawn Care & Landscaping Services"
-        description="Weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and pavers, hedge shaping, seasonal cleanups and commercial grounds care in Gainesville, VA."
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          itemListElement: services.map((s, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            url: absoluteUrl(`/services/${s.slug}`),
-            name: s.name,
-          })),
-        }}
+        title="Lawn Care Services"
+        description="Mowing and edging, fertilization programs, aeration and top-dressing, shrub and hedge trimming, flower beds and mulch, and seasonal cleanups for northwest Fort Worth homes."
       />
-      <PageHead
-        label="Services"
-        title="Seven disciplines. One crew that knows your property."
-        intro="Most clients start with one service and add others as they get to know us. Everything below is done by Supernova, scoped in writing and scheduled around the Virginia seasons."
-      >
-        <Link to="/quote" className="btn-lemon">
-          Request an estimate <Arrow />
-        </Link>
-      </PageHead>
+      <PageHero
+        tag="Services"
+        title="Everything a North Texas lawn needs."
+        lede="Six services, each built around warm-season grass, heavy clay and long, hot summers. Book one on its own, or bundle them into a plan."
+        aside={
+          <Link to="/pricing" className="link mt-6 inline-block">
+            Compare plans
+          </Link>
+        }
+      />
 
-      <section aria-label="All services" className="py-16 sm:py-24">
-        <div className="frame">
-        <div className="grid gap-4 md:grid-cols-2">
+      {/* Service index: alternating ticket cards in a two-column split. */}
+      <section aria-label="All services" className="frame py-20 sm:py-24">
+        <ul className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal as="article" key={s.slug} delay={(i % 2) * 100} className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-ash-2 ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
-              <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]'}`}>
-                <Img src={s.image} alt={s.alt} sizes={i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 45vw, 100vw'} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                <span className="absolute left-4 top-4 rounded-full bg-lemon px-3 py-1.5 text-xs font-semibold tracking-[0.18em] text-graphite">{s.no}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-10">
-                <div className="flex items-start justify-between gap-6">
-                  <h2 className="text-[2rem] sm:text-[2.4rem]">
-                    <Link to={`/services/${s.slug}`} className="after:absolute after:inset-0 hover:text-stone">
-                      {s.name}
-                    </Link>
-                  </h2>
-                  <Icon name={s.icon} className="h-8 w-8 shrink-0 text-graphite" />
+            <Reveal as="li" key={s.slug} delay={(i % 2) * 80} className={i % 2 ? 'md:translate-y-16' : ''}>
+              <Link to={`/services/${s.slug}`} className="ticket group block bg-paper transition-colors hover:bg-white">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Img src={s.image.src} alt={s.image.alt} sizes="(min-width:768px) 45vw, 100vw" className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <span className="ticket-sm absolute left-5 top-5 bg-ink px-3 py-1.5 font-display text-[0.9rem] font-bold text-ember">{s.no}</span>
                 </div>
-                <p className="mt-4 text-graphite/75">{s.summary}</p>
-                <ul className="mt-6 space-y-2 text-sm">
-                  {s.includes.slice(0, 3).map((inc) => (
-                    <li key={inc} className="flex gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-graphite" aria-hidden="true" />
-                      {inc}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite">
-                  Service details <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </div>
+                <div className="p-7 sm:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <h2 className="text-[1.75rem] font-bold leading-tight">{s.name}</h2>
+                    <ServiceIcon name={s.icon} className="h-7 w-7 shrink-0 text-ember-ink" />
+                  </div>
+                  <p className="mt-3 text-sage">{s.lede}</p>
+                  <div className="perf my-6" aria-hidden="true" />
+                  <p className="text-[0.88rem]"><span className="font-semibold">How often: </span><span className="text-sage">{s.cadence}</span></p>
+                  <span className="mt-6 inline-flex items-center gap-2 font-semibold">
+                    Service details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
             </Reveal>
           ))}
-          <div className="flex flex-col justify-between gap-8 rounded-[2rem] bg-lemon p-6 text-graphite sm:p-10 md:col-span-2 md:flex-row md:items-end">
-            <div>
-              <p className="label-plain">Not sure where to start?</p>
-              <p className="mt-4 font-display text-[2rem] leading-tight">Tell us what is bothering you about the property. We will tell you which services fix it.</p>
-            </div>
-            <a href={site.phoneHref} className="btn-ink self-start md:self-auto">Call {site.phoneDisplay}</a>
+        </ul>
+      </section>
+
+      {/* Season matrix: when each service happens through the year. */}
+      <section aria-labelledby="matrix-title" className="mt-16 border-t border-rule bg-paper py-20 sm:py-24">
+        <div className="frame">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <SectionHead id="matrix-title" tag="Through the year" title="When each service happens." className="lg:col-span-7" />
+            <p className="text-sage lg:col-span-4 lg:col-start-9">
+              Your plan follows the North Texas lawn calendar. This chart shows when each service is usually scheduled.
+            </p>
           </div>
-        </div>
+          <div className="mt-12 overflow-x-auto">
+            <table className="w-full min-w-[46rem] border-collapse text-left">
+              <caption className="sr-only">Services by season. A check means the service is typically scheduled in that period.</caption>
+              <thead>
+                <tr className="border-b-2 border-ink">
+                  <th scope="col" className="py-4 pr-4 text-[0.78rem] font-semibold uppercase tracking-tag text-sage">Service</th>
+                  {lawnYear.map((m) => (
+                    <th key={m.months} scope="col" className="px-2 py-4 text-center">
+                      <span className="block text-[0.95rem] font-bold">{m.season}</span>
+                      <span className="block text-[0.75rem] font-normal text-sage">{m.months}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {services.map((s) => (
+                  <tr key={s.slug} className="border-b border-rule">
+                    <th scope="row" className="py-4 pr-4">
+                      <Link to={`/services/${s.slug}`} className="font-display text-[1.05rem] font-semibold hover:text-ember-ink">{s.name}</Link>
+                    </th>
+                    {lawnYear.map((m, i) => {
+                      const on = ACTIVE[s.slug].includes(i);
+                      return (
+                        <td key={m.months} className="px-2 py-4 text-center">
+                          {on ? (
+                            <span className="ticket-sm mx-auto grid h-8 w-8 place-items-center bg-ember text-ink">
+                              <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                              <span className="sr-only">Yes</span>
+                            </span>
+                          ) : (
+                            <span className="mx-auto grid h-8 w-8 place-items-center text-rule">
+                              <Minus className="h-4 w-4" aria-hidden="true" />
+                              <span className="sr-only">No</span>
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="needs-title" className="on-light bg-ash py-20 text-graphite sm:py-28">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label text-stone">Quick finder</p>
-            <h2 id="needs-title" className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)]">If this sounds like your yard…</h2>
-          </div>
-          <ul className="border-t border-line lg:col-span-8">
-            {NEEDS.map((n) => (
-              <li key={n.slug} className="border-b border-line">
-                <Link to={`/services/${n.slug}`} className="group grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
-                  <span className="text-lg">“{n.need}”</span>
-                  <span className="inline-flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite group-hover:text-graphite">
-                    {bySlug[n.slug].short} <Arrow />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CtaBand title="Not sure which services you need?" text="Tell us what is bothering you about the lawn. We’ll walk it and recommend only what will make a difference." />
     </>
   );
 }

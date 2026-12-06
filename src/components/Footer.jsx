@@ -1,116 +1,142 @@
-import { Link, useLocation } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Facebook, Instagram, Mail, MapPin, MessagesSquare, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { services } from '@/data/services';
-import Logo from './Logo';
-import { Arrow, Nova } from './ui';
+import Logo, { Mark } from './Logo';
+import { Placeholder } from './ui';
 
-const { address: a } = site;
+const SOCIAL_ICONS = { Facebook, Instagram, Nextdoor: MessagesSquare };
 
 export default function Footer() {
-  const { pathname } = useLocation();
+  const a = site.address;
   const year = new Date().getFullYear();
-  // Home, quote and contact carry their own closing call to action.
-  const hidePrompt = ['/', '/quote', '/contact'].includes(pathname);
   return (
-    <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
-      {!hidePrompt && (
-        <section aria-labelledby="footer-cta" className="frame !px-0 pb-4 pt-12 sm:pt-20">
-          <div className="halo relative overflow-hidden rounded-[2rem] bg-lemon px-6 py-12 sm:rounded-[2.5rem] sm:px-12 sm:py-16 lg:px-16">
-            <div className="grid items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <p className="label-plain text-graphite/70">The first visit is a walk</p>
-                <h2 id="footer-cta" className="mt-4 text-huge">Let’s walk your grounds together.</h2>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
-                <Link to="/quote" className="btn-ink">
-                  Request an estimate <Arrow />
-                </Link>
-                <a href={site.phoneHref} className="btn-line">
-                  <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+    <footer className="on-ink relative overflow-hidden bg-ink pb-24 text-bone md:pb-0">
+      <div className="swath pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="on-dark overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
-        <div className="frame grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Link to="/" aria-label={`${site.name}, home`}>
-              <Logo tone="light" />
-            </Link>
-            <p className="mt-6 max-w-sm text-paper/70">{site.promise} Based in Gainesville, serving western Prince William County.</p>
-            <ul className="mt-6 space-y-3 text-[0.95rem]">
-              <li className="flex gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-lemon" aria-hidden="true" />
-                <address className="not-italic text-paper/85">
-                  {a.street}
-                  <br />
-                  {a.city}, {a.region} {a.postal}
-                </address>
-              </li>
-              <li className="flex gap-3">
-                <Phone className="mt-1 h-4 w-4 shrink-0 text-lemon" aria-hidden="true" />
-                <a href={site.phoneHref} className="link-u">{site.phoneDisplay}</a>
-              </li>
-              <li className="flex gap-3">
-                <Mail className="mt-1 h-4 w-4 shrink-0 text-lemon" aria-hidden="true" />
-                <a href={site.emailHref} className="link-u break-all">{site.email}</a>
-              </li>
-            </ul>
-          </div>
+      {/* Lead-in: big statement and the two ways to start. */}
+      <div className="frame relative grid gap-10 border-b border-rule-dark py-16 lg:grid-cols-12 lg:items-end lg:py-20">
+        <div className="lg:col-span-8">
+          <p className="tag">Northwest Fort Worth lawn care</p>
+          <p className="mt-5 font-display text-huge font-extrabold">
+            Your lawn, on a <span className="text-ember">schedule</span> you never have to think about.
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+          <Link to="/quote" className="btn btn-ember w-full sm:w-auto">
+            Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+          <a href={site.phoneHref} className="btn btn-line w-full sm:w-auto">
+            <Phone aria-hidden="true" /> {site.phoneDisplay}
+          </a>
+        </div>
+      </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-2 lg:col-span-5">
-            {site.footerNav.map((col) => (
-              <div key={col.heading}>
-                <h2 className="label-plain font-sans text-paper/50">{col.heading}</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {col.links.map((l) => (
-                    <li key={l.href}>
-                      <Link to={l.href} className="text-paper/85 hover:text-lemon">{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="col-span-2 sm:col-span-3">
-              <h2 className="label-plain font-sans text-paper/50">Services</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link to={`/services/${s.slug}`} className="inline-block rounded-full border border-paper/15 px-3.5 py-1.5 text-sm text-paper/85 transition-colors hover:border-lemon hover:bg-lemon hover:text-graphite">
-                      {s.short}
+      <div className="frame relative grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
+        {/* Brand + address */}
+        <div className="lg:col-span-4">
+          <Link to="/" aria-label={`${site.name}, home`} className="inline-block">
+            <Logo onInk />
+          </Link>
+          <p className="mt-5 max-w-sm text-[0.95rem] text-caliche">{site.promise}</p>
+          <address className="mt-6 grid gap-3 text-[0.95rem] not-italic">
+            <a href={site.phoneHref} className="flex items-center gap-3 hover:text-ember">
+              <Phone className="h-4 w-4 text-ember" aria-hidden="true" /> {site.phoneDisplay}
+            </a>
+            <a href={site.emailHref} className="flex items-center gap-3 break-all hover:text-ember">
+              <Mail className="h-4 w-4 shrink-0 text-ember" aria-hidden="true" /> {site.email}
+            </a>
+            <span className="flex items-start gap-3 text-caliche">
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-ember" aria-hidden="true" />
+              <span>
+                {a.street}
+                <br />
+                {a.city}, {a.region} {a.postal}
+              </span>
+            </span>
+          </address>
+        </div>
+
+        {/* Sitemap */}
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:col-span-2 sm:grid-cols-3 lg:col-span-5">
+          {site.footerNav.map((col) => (
+            <div key={col.heading}>
+              <h2 className="text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">{col.heading}</h2>
+              <ul className="mt-4 grid gap-2.5 text-[0.95rem]">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link to={l.href} className="hover:text-ember">
+                      {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </nav>
+          ))}
+          <div className="col-span-2 sm:col-span-3">
+            <h2 className="text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">Services</h2>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`} className="hover:text-ember">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
 
-          <div className="lg:col-span-3">
-            <h2 className="label-plain font-sans text-paper/50">Office hours</h2>
-            <dl className="mt-4 text-[0.95rem]">
+        {/* Hours + socials */}
+        <div className="lg:col-span-3">
+          <div className="ticket bg-moss p-6">
+            <h2 className="flex items-center justify-between text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">
+              Office hours <Placeholder>Confirm</Placeholder>
+            </h2>
+            <dl className="mt-4 grid gap-2 text-[0.92rem]">
               {site.hours.map((h) => (
-                <div key={h.label} className="flex justify-between gap-4 border-b border-paper/10 py-2">
-                  <dt className="text-paper/75">{h.label}</dt>
-                  <dd className="text-right font-semibold">{h.value}</dd>
+                <div key={h.label} className="flex justify-between gap-4">
+                  <dt className="text-caliche">{h.short}</dt>
+                  <dd className="font-semibold">{h.value}</dd>
                 </div>
               ))}
             </dl>
+            <div className="perf my-5" aria-hidden="true" />
+            <h2 className="text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">Follow along</h2>
+            <ul className="mt-3 flex gap-2">
+              {site.socials.map((s) => {
+                const Icon = SOCIAL_ICONS[s.label] || ArrowUpRight;
+                return (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ticket-sm grid h-11 w-11 place-items-center bg-ink text-bone hover:bg-ember hover:text-ink"
+                      aria-label={`${site.shortName} on ${s.label} (opens in a new tab)`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            {site.socials.some((s) => s.placeholder) && <p className="mt-3 text-[0.75rem] text-caliche">Profile links are placeholders until accounts are confirmed.</p>}
           </div>
         </div>
+      </div>
 
-        <div className="frame flex flex-col gap-3 border-t border-paper/10 py-6 text-sm text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-2">
-            <Nova className="h-3.5 w-3.5" /> © {year} {site.legalName}. All rights reserved.
+      <div className="relative border-t border-rule-dark">
+        <div className="frame flex flex-col gap-4 py-6 text-[0.84rem] text-caliche sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3">
+            <Mark className="h-6 w-6" />© {year} {site.legalName}. All rights reserved.
           </p>
-          <p className="flex gap-5">
-            <Link to="/privacy" className="hover:text-lemon">Privacy</Link>
-            <Link to="/terms" className="hover:text-lemon">Terms</Link>
-            <a href="#main" className="hover:text-lemon">Top of page</a>
-          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><Link to="/privacy" className="hover:text-bone">Privacy</Link></li>
+            <li><Link to="/terms" className="hover:text-bone">Terms</Link></li>
+            <li><Link to="/faq" className="hover:text-bone">FAQ</Link></li>
+            <li><Link to="/contact" className="hover:text-bone">Contact</Link></li>
+          </ul>
         </div>
       </div>
     </footer>
