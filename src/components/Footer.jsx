@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Facebook, Instagram, Mail, MapPin, MessagesSquare, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { services } from '@/data/services';
 import Logo, { Mark } from './Logo';
 import { Placeholder } from './ui';
-
-const SOCIAL_ICONS = { Facebook, Instagram, Nextdoor: MessagesSquare };
 
 export default function Footer() {
   const a = site.address;
@@ -87,7 +85,7 @@ export default function Footer() {
           </div>
         </nav>
 
-        {/* Hours + socials */}
+        {/* Hours */}
         <div className="lg:col-span-3">
           <div className="ticket bg-moss p-6">
             <h2 className="flex items-center justify-between text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">
@@ -101,27 +99,6 @@ export default function Footer() {
                 </div>
               ))}
             </dl>
-            <div className="perf my-5" aria-hidden="true" />
-            <h2 className="text-[0.74rem] font-semibold uppercase tracking-tag text-caliche">Follow along</h2>
-            <ul className="mt-3 flex gap-2">
-              {site.socials.map((s) => {
-                const Icon = SOCIAL_ICONS[s.label] || ArrowUpRight;
-                return (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ticket-sm grid h-11 w-11 place-items-center bg-ink text-bone hover:bg-ember hover:text-ink"
-                      aria-label={`${site.shortName} on ${s.label} (opens in a new tab)`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            {site.socials.some((s) => s.placeholder) && <p className="mt-3 text-[0.75rem] text-caliche">Profile links are placeholders until accounts are confirmed.</p>}
           </div>
         </div>
       </div>

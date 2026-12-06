@@ -129,13 +129,6 @@ export const site = {
     },
   ],
 
-  /** Social profiles. PLACEHOLDER: replace href values once accounts exist. */
-  socials: [
-    { label: 'Facebook', href: 'https://www.facebook.com/', placeholder: true },
-    { label: 'Instagram', href: 'https://www.instagram.com/', placeholder: true },
-    { label: 'Nextdoor', href: 'https://nextdoor.com/', placeholder: true },
-  ],
-
   formSettings: {
     /**
      * Base URL of the FastAPI backend in backend/. Leave empty here and set

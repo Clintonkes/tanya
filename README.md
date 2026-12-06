@@ -21,7 +21,7 @@ Stack: React 18, Vite, React Router, Tailwind CSS, react-helmet-async, lucide-re
 
 | What | File |
 | --- | --- |
-| Business details, colours, fonts, nav, hours, service areas, socials, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
+| Business details, colours, fonts, nav, hours, service areas, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
 | Services (cards and `/services/:slug` pages) | `src/data/services.js` |
 | Photos, gallery, process, reviews, FAQ, values, pricing, lawn calendar, field notes | `src/data/content.js` |
 | Design tokens and component classes (`.ticket`, `.btn`, `.swath`, `.choice`, `.prose-tm`) | `tailwind.config.js`, `src/index.css` |
@@ -35,8 +35,7 @@ Everything below is marked with a dashed **Placeholder** chip on the site. The b
 - **Service area** (`site.serviceArea`): northwest Fort Worth, Eagle Mountain, Saginaw, Lake Worth, Blue Mound, Haslet, Azle, Watauga, Keller, Alliance
 - **Trust signals**: insurance, guarantee terms, years in business, star rating (`site.trust`)
 - **Reviews**: every testimonial is a placeholder (`testimonials` in `content.js`); replace with verified client reviews only
-- **Team names/photos and credentials** on `/about`, including the TDA applicator license for any herbicide work
-- **Social links** (`site.socials`) and the map on `/service-areas` and `/contact`
+- **TDA applicator license** for any herbicide work (mentioned in the fertilization service and FAQ)
 - **Legal pages**: have them reviewed before launch
 
 Photos are verified Pexels images used as representative photography until photos of Tanya M jobs are available. Plan prices are deliberately not published; the pricing page explains how quotes are built.

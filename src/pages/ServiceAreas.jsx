@@ -11,97 +11,6 @@ const ZONES = [
   { zone: 3, name: 'By arrangement', text: 'Fertilization, aeration, cleanups and bed work, scheduled in batches.' },
 ];
 
-/** Approximate compass bearing (degrees from north) of each area from the shop, for the schematic only. */
-const BEARING = {
-  'eagle-mountain': 318,
-  saginaw: 74,
-  'lake-worth': 192,
-  'blue-mound': 98,
-  haslet: 24,
-  azle: 262,
-  watauga: 122,
-  keller: 60,
-  alliance: 40,
-};
-
-function SchematicMap() {
-  const C = 250;
-  const r = (miles) => 40 + miles * 12.5;
-  return (
-    <figure className="ticket-lg relative bg-ink p-4 text-bone sm:p-6">
-      <svg viewBox="0 0 500 500" className="h-auto w-full" role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">Service area schematic</title>
-        <desc id="map-desc">
-          Concentric rings centred on the Tanya M shop in northwest Fort Worth. Inner ring: weekly routes. Middle ring: set route days. Outer ring: by arrangement.
-        </desc>
-        <defs>
-          <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-55)">
-            <rect width="7" height="14" fill="rgba(255,255,255,0.05)" />
-          </pattern>
-        </defs>
-        <rect width="500" height="500" fill="url(#stripes)" />
-        {[3, 2, 1].map((z) => (
-          <circle
-            key={z}
-            cx={C}
-            cy={C}
-            r={[0, r(7.5), r(12.8), r(16.4)][z]}
-            fill={z === 1 ? 'rgba(242,106,46,0.22)' : z === 2 ? 'rgba(242,106,46,0.1)' : 'rgba(242,106,46,0.04)'}
-            stroke="#F26A2E"
-            strokeOpacity={z === 1 ? 0.9 : 0.5}
-            strokeDasharray={z === 3 ? '4 6' : undefined}
-          />
-        ))}
-        {/* compass */}
-        <g fontSize="11" fill="#E3D6BD" fontFamily="Instrument Sans, sans-serif" textAnchor="middle">
-          <text x={C} y="16">N</text>
-          <text x="490" y={C + 4}>E</text>
-          <text x={C} y="496">S</text>
-          <text x="10" y={C + 4}>W</text>
-        </g>
-        {site.serviceArea
-          .filter((a) => BEARING[a.slug] !== undefined)
-          .map((a) => {
-            const rad = ((BEARING[a.slug] - 90) * Math.PI) / 180;
-            const x = C + Math.cos(rad) * r(a.miles);
-            const y = C + Math.sin(rad) * r(a.miles);
-            const label = a.name.replace(' / Far North Fort Worth', '');
-            // Labels sit outside the dot, flipping inward when they would run off the edge.
-            const right = x >= C ? x + 10 + label.length * 7.2 < 498 : x - 10 - label.length * 7.2 < 2;
-            return (
-              <g key={a.slug}>
-                <rect x={x - 4} y={y - 4} width="8" height="8" fill={a.zone === 1 ? '#F26A2E' : '#F4EFE6'} />
-                <text
-                  x={right ? x + 10 : x - 10}
-                  y={y + 4}
-                  textAnchor={right ? 'start' : 'end'}
-                  fontSize="13"
-                  fontWeight="600"
-                  fill="#F4EFE6"
-                  fontFamily="Instrument Sans, sans-serif"
-                >
-                  {label}
-                </text>
-              </g>
-            );
-          })}
-        {/* home base */}
-        <g>
-          <circle cx={C} cy={C} r="16" fill="#F26A2E" />
-          <path d={`M${C - 7} ${C + 5}V${C - 2}L${C} ${C - 8}L${C + 7} ${C - 2}V${C + 5}Z`} fill="#13201A" />
-          <text x={C} y={C + 36} textAnchor="middle" fontSize="12" fontWeight="700" fill="#F4EFE6" fontFamily="Instrument Sans, sans-serif">
-            Tanya M · 76179
-          </text>
-        </g>
-      </svg>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[0.78rem] text-caliche">
-        <span>Schematic, not to scale. Rings show scheduling zones, not exact boundaries.</span>
-        <Placeholder>Swap for embedded map</Placeholder>
-      </figcaption>
-    </figure>
-  );
-}
-
 function ZipCheck() {
   const [zip, setZip] = useState('');
   const [result, setResult] = useState(null);
@@ -178,12 +87,11 @@ export default function ServiceAreas() {
         lede={`Our shop is on ${site.address.street}. Keeping routes tight means less time in the truck and more time on your lawn.`}
       />
 
-      <section className="frame -mt-10 grid gap-10 pb-20 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <SchematicMap />
-        </div>
-        <div className="grid content-start gap-6 lg:col-span-5 lg:pt-16">
+      <section className="frame -mt-10 grid gap-10 pb-20 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-5">
           <ZipCheck />
+        </div>
+        <div className="lg:col-span-7 lg:pt-16">
           <ul className="grid gap-px bg-rule">
             {ZONES.map((z) => (
               <li key={z.zone} className="flex gap-4 bg-bone p-5">

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Check, Clock, Mail, MapPin, MessageSquare, Navigation, Phone } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Clock, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
 import { Placeholder, Spinner } from '@/components/ui';
 import { site } from '@/config/site';
@@ -20,48 +20,6 @@ function validate(f) {
   if (!f.reason) e.reason = 'Choose what this is about.';
   if (f.message.trim().length < MIN) e.message = `Write at least ${MIN} characters so we can help.`;
   return e;
-}
-
-/** Ticket-cut panel that stands in for an embedded map until one is added. */
-function MapPlaceholder() {
-  const a = site.address;
-  const q = encodeURIComponent(`${a.street}, ${a.city}, ${a.region} ${a.postal}`);
-  return (
-    <figure className="ticket relative overflow-hidden bg-ink text-bone">
-      <svg viewBox="0 0 600 340" className="block h-auto w-full" aria-hidden="true">
-        <rect width="600" height="340" fill="#1B2B23" />
-        {/* streets */}
-        <g stroke="#33463B" strokeWidth="14" fill="none" strokeLinecap="square">
-          <path d="M-10 90 C120 110 260 60 610 120" />
-          <path d="M-10 250 L610 210" />
-          <path d="M180 -10 L230 350" />
-          <path d="M420 -10 C400 120 460 240 440 350" />
-        </g>
-        <g stroke="#22332A" strokeWidth="6" fill="none">
-          <path d="M-10 170 L610 165" />
-          <path d="M320 -10 L330 350" />
-          <path d="M60 -10 L90 350" />
-          <path d="M520 -10 L540 350" />
-        </g>
-        {/* lake hint, top left */}
-        <path d="M-10 -10 H140 C120 30 60 50 -10 40 Z" fill="#26413A" />
-        {/* pin */}
-        <g transform="translate(325 168)">
-          <circle r="34" fill="#F26A2E" fillOpacity="0.18" />
-          <circle r="18" fill="#F26A2E" />
-          <circle r="6" fill="#13201A" />
-        </g>
-      </svg>
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 p-5">
-        <span className="text-[0.86rem] text-caliche">
-          Map preview <Placeholder className="ml-2">Swap for embedded map</Placeholder>
-        </span>
-        <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer" className="btn btn-ember btn-sm">
-          <Navigation aria-hidden="true" /> Open in Maps<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </figcaption>
-    </figure>
-  );
 }
 
 export default function Contact() {
@@ -174,7 +132,6 @@ export default function Contact() {
       <div className="frame grid gap-12 pb-20 pt-24 lg:grid-cols-12">
         {/* Details column */}
         <div className="grid content-start gap-6 lg:col-span-5">
-          <MapPlaceholder />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
             <div className="ticket bg-paper p-6">
               <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-tag text-sage">

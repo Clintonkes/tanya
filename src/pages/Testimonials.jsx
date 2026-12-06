@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { MessageSquareText, Quote as QuoteIcon, ShieldCheck, Star } from 'lucide-react';
 import Seo from '@/components/Seo';
 import { CtaBand, PageHero, Placeholder, Reveal } from '@/components/ui';
-import { site } from '@/config/site';
 import { testimonials } from '@/data/content';
 
 const PROMISES = [
@@ -101,13 +100,7 @@ export default function Testimonials() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
-          {site.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-              Review us on {s.label}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ))}
-          <Link to="/contact" className="btn btn-ink">Send private feedback</Link>
+          <Link to="/contact" className="btn btn-ink">Share your feedback</Link>
         </div>
       </section>
 
