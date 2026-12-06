@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { sized, srcSet } from '@/lib/img';
 
 /**
- * Lazy, responsive photo. If an image ever fails to load it is swapped for a
+ * Responsive photo, loaded with the page (no lazy loading, so images appear as soon as the page does). If an image ever fails to load it is swapped for a
  * branded swath panel, so the layout never shows a broken image.
  */
 export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
@@ -20,15 +20,15 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
   }
   return (
     <img
-      src={sized(src, 1200)}
+      src={sized(src, 1024)}
       srcSet={srcSet(src)}
       sizes={sizes}
       alt={alt}
       width={width}
       height={height}
-      loading={priority ? 'eager' : 'lazy'}
+      loading="eager"
       decoding={priority ? 'sync' : 'async'}
-      fetchpriority={priority ? 'high' : undefined}
+      fetchpriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
       style={style}
       className={`bg-caliche object-cover ${className}`}

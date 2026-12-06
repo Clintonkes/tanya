@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
@@ -31,7 +31,31 @@ function PageFallback() {
 
 const page = (el) => <Suspense fallback={<PageFallback />}>{el}</Suspense>;
 
+/** Every lazily loaded page, fetched in the background once the first page is up. */
+const PAGE_IMPORTS = [
+  () => import('@/pages/About'),
+  () => import('@/pages/Services'),
+  () => import('@/pages/ServiceDetail'),
+  () => import('@/pages/Pricing'),
+  () => import('@/pages/Gallery'),
+  () => import('@/pages/ServiceAreas'),
+  () => import('@/pages/Testimonials'),
+  () => import('@/pages/Faq'),
+  () => import('@/pages/Blog'),
+  () => import('@/pages/BlogPost'),
+  () => import('@/pages/Quote'),
+  () => import('@/pages/Contact'),
+];
+
 export default function App() {
+  // Warm the other pages so navigating shows content (and starts its photos) instantly.
+  useEffect(() => {
+    const warm = () => PAGE_IMPORTS.forEach((load) => load().catch(() => {}));
+    if (document.readyState === 'complete') warm();
+    else window.addEventListener('load', warm, { once: true });
+    return () => window.removeEventListener('load', warm);
+  }, []);
+
   return (
     <Routes>
       <Route element={<Layout />}>

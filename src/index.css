@@ -193,6 +193,8 @@
   transition-delay: var(--d, 0ms);
 }
 .js .reveal.is-in { opacity: 1; transform: none; }
+/* Photos never wait for a scroll: anything holding an image is shown immediately. */
+.js .reveal:has(img) { opacity: 1; transform: none; }
 
 /* Loader: a swath that drifts. */
 .tm-loader {

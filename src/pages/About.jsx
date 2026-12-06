@@ -1,24 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, FileCheck2, Landmark, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { Mark } from '@/components/Logo';
-import { CtaBand, PageHero, Placeholder, Reveal, SectionHead } from '@/components/ui';
+import { CtaBand, PageHero, Reveal, SectionHead } from '@/components/ui';
 import { site } from '@/config/site';
 import { photos, values } from '@/data/content';
-
-const TEAM = [
-  { role: 'Owner', name: '[Owner name]', text: 'Walks every new property, writes every quote and is the person you call if anything isn’t right.' },
-  { role: 'Crew lead', name: '[Crew lead name]', text: 'Runs the daily routes, sets mowing heights for each lawn and writes the visit notes you receive.' },
-  { role: 'Field crew', name: '[Crew members]', text: 'Mowing, edging, trimming and bed work, on the same routes each week so they know each property.' },
-];
-
-const CREDENTIALS = [
-  { icon: Landmark, title: 'Texas limited liability company', text: `${site.legalName}, registered in Texas.`, ph: 'Confirm filing' },
-  { icon: ShieldCheck, title: 'General liability insurance', text: 'Certificate of insurance available on request.', ph: 'Confirm carrier' },
-  { icon: FileCheck2, title: 'TDA applicator license', text: 'Covers herbicide and pre-emergent applications for hire in Texas.', ph: 'Confirm license no.' },
-  { icon: BadgeCheck, title: 'Written satisfaction guarantee', text: 'Tell us within 48 hours and we come back and fix it.', ph: 'Confirm terms' },
-];
 
 export default function About() {
   return (
@@ -34,10 +20,10 @@ export default function About() {
       <section aria-labelledby="story-title" className="frame grid gap-14 py-20 sm:py-24 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
           <Reveal className="ticket-lg relative aspect-[4/5] overflow-hidden">
-            <Img src={photos.consult.src} alt={photos.consult.alt} sizes="(min-width:1024px) 40vw, 100vw" className="h-full w-full" />
+            <Img src={photos.about.src} alt={photos.about.alt} sizes="(min-width:1024px) 40vw, 100vw" className="h-full w-full" />
           </Reveal>
           <Reveal delay={120} className="ticket absolute -bottom-10 -right-2 hidden w-[52%] overflow-hidden border-[6px] border-bone shadow-xl sm:block lg:-right-10">
-            <Img src={photos.fenceTrim.src} alt={photos.fenceTrim.alt} sizes="25vw" className="aspect-[4/3] w-full" />
+            <Img src={photos.aboutInset.src} alt={photos.aboutInset.alt} sizes="25vw" className="aspect-[4/3] w-full" />
           </Reveal>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
@@ -57,9 +43,6 @@ export default function About() {
               never far away when a storm comes through.
             </p>
           </div>
-          <p className="mt-6 text-[0.88rem] text-sage">
-            <Placeholder>Owner to add</Placeholder> The year the company started, how it began, and a sentence in the owner’s own words.
-          </p>
         </div>
       </section>
 
@@ -77,55 +60,6 @@ export default function About() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section aria-labelledby="team-title" className="frame py-20 sm:py-24">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHead id="team-title" tag="The team" title="Who you’ll deal with." />
-          <p className="text-[0.88rem] text-sage">
-            Names and photos to be added. <Placeholder>Placeholder</Placeholder>
-          </p>
-        </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {TEAM.map((t, i) => (
-            <Reveal as="li" key={t.role} delay={i * 80} className="ticket flex flex-col bg-paper">
-              <div className="swath-bone grid aspect-[5/4] place-items-center bg-caliche">
-                <Mark className="h-16 w-16 opacity-90" tone={i === 0 ? 'ember' : 'ink'} />
-              </div>
-              <div className="p-7">
-                <p className="text-[0.75rem] font-semibold uppercase tracking-tag text-ember-ink">{t.role}</p>
-                <h3 className="mt-2 text-[1.35rem] font-bold">{t.name}</h3>
-                <p className="mt-3 text-[0.96rem] text-sage">{t.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-
-      {/* Credentials */}
-      <section aria-labelledby="cred-title" className="border-t border-rule bg-paper py-20 sm:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHead id="cred-title" tag="Credentials" title="Covered, licensed, in writing." titleClass="text-big font-extrabold" />
-            <p className="mt-5 text-sage">Ask for copies of any of these before we start. We are glad to send them.</p>
-            <Link to="/contact" className="link mt-6 inline-block">Request documents</Link>
-          </div>
-          <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:col-span-8">
-            {CREDENTIALS.map(({ icon: Icon, title, text, ph }) => (
-              <li key={title} className="flex gap-4 bg-paper p-7">
-                <span className="ticket-sm grid h-12 w-12 shrink-0 place-items-center bg-ink text-ember">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block font-display text-[1.2rem] font-bold">{title}</span>
-                  <span className="mt-1 block text-[0.95rem] text-sage">{text}</span>
-                  <Placeholder className="mt-3 text-sage">{ph}</Placeholder>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

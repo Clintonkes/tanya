@@ -6,6 +6,7 @@ import { CtaBand, PageHero, Reveal, ServiceIcon } from '@/components/ui';
 import { site } from '@/config/site';
 import { getService, services } from '@/data/services';
 import { absoluteUrl } from '@/lib/paths';
+import { absoluteImage } from '@/lib/img';
 import NotFound from './NotFound';
 
 export default function ServiceDetail() {
@@ -30,7 +31,7 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <Seo title={`${s.name} in Fort Worth`} description={`${s.lede} ${s.cadence}.`} image={`${s.image.src}?auto=compress&cs=tinysrgb&w=1200`} jsonLd={schema} />
+      <Seo title={`${s.name} in Fort Worth`} description={`${s.lede} ${s.cadence}.`} image={absoluteImage(s.image.src)} jsonLd={schema} />
       <PageHero
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: s.name }]}
         tag={`Service ${s.no} of ${String(services.length).padStart(2, '0')}`}

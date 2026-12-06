@@ -15,8 +15,8 @@ export const services = [
     lede: 'A weekly cut at the right height for your grass, with every edge, walk and bed line finished by hand.',
     summary:
       'Bermuda, St. Augustine and Zoysia each want a different height. We set the deck for the grass you have, change direction every visit, and finish edges, string-trimming and blow-off before the truck leaves.',
-    image: { src: pexels(280222), alt: 'Freshly mown front lawn with crisp, even stripes in front of a white house' },
-    detailImage: { src: pexels(4162011), alt: 'Red walk-behind mower resting on a dense, freshly cut lawn' },
+    image: { src: pexels(13630739), alt: 'Operator on a red zero-turn riding mower cutting a lawn beside trees' },
+    detailImage: { src: pexels(11400235), alt: 'String trimmer head cutting grass along a paved edge, worker in orange safety trousers' },
     cadence: 'Weekly in growing season (roughly March to November), every other week through winter dormancy',
     includes: [
       'Mowing at the correct height for your turf type, never removing more than a third of the blade',
@@ -51,8 +51,8 @@ export const services = [
     lede: 'A season-long feeding plan timed to North Texas green-up, summer heat and fall recovery.',
     summary:
       'Warm-season grass feeds best once it has fully greened up, not on the first warm weekend in March. We build a round-by-round plan for your lawn, keep the timing tight and adjust it when the weather does something unusual.',
-    image: { src: pexels(5231239), alt: 'Hand holding a small square of fresh turf over a green lawn' },
-    detailImage: { src: pexels(6728926), alt: 'Low view of a mower crossing sunlit grass, the operator’s legs and boots in frame' },
+    image: { src: pexels(5231236), alt: 'Hands unrolling a strip of fresh sod over prepared soil' },
+    detailImage: { src: pexels(25283561), alt: 'Pop-up sprinkler misting water over a sunlit lawn' },
     cadence: 'Five to six scheduled rounds a year, each confirmed with you before we arrive',
     includes: [
       'A walk-through to identify grass type, soil, shade and problem areas',
@@ -87,8 +87,8 @@ export const services = [
     lede: 'Core aeration that opens up compacted clay so water and roots can get down where they need to be.',
     summary:
       'Clay soils pack hard under foot traffic, mowers and summer drought. Pulling cores relieves that compaction. A thin layer of screened compost afterwards feeds soil life and evens out low spots.',
-    image: { src: pexels(1301856), alt: 'Trowel lifting a scoop of dark, crumbly soil above a planted garden bed' },
-    detailImage: { src: pexels(8143675), alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house' },
+    image: { src: pexels(11573798), alt: 'Hands spreading dark compost and mulch around the base of a young tree on a lawn' },
+    detailImage: { src: pexels(16265609), alt: 'Man working a back-yard lawn with a long-handled garden tool beside a fence' },
     cadence: 'Once a year for most lawns, in late spring or early summer while warm-season grass is actively growing',
     includes: [
       'Sprinkler heads, cable lines and invisible-fence wires flagged before we start',
@@ -123,8 +123,8 @@ export const services = [
     lede: 'Hand-finished shaping for hedges, foundation shrubs and small ornamental trees, pruned in the right season.',
     summary:
       'Indian hawthorn, boxwood, dwarf yaupon, Texas sage and crape myrtles all want different treatment. We shape for health first, keep shrubs off the siding and windows, and haul every clipping away.',
-    image: { src: pexels(38936349), alt: 'Gardener in workwear shaping a dense green hedge with long-handled shears' },
-    detailImage: { src: pexels(38936344), alt: 'Hands guiding orange-handled hedge shears across a flat-topped hedge' },
+    image: { src: pexels(5231138), alt: 'Gardener holding long-handled hedge shears against a leafy green shrub' },
+    detailImage: { src: pexels(7813043), alt: 'Man raising a power hedge trimmer to cut the top of a tall green hedge' },
     cadence: 'Two to four visits a year depending on plant and growth, or added to weekly service',
     includes: [
       'Formal shearing of hedges with a slightly wider base so the bottom keeps its leaves',
@@ -159,8 +159,8 @@ export const services = [
     lede: 'Clean beds, crisp edges and fresh mulch, plus seasonal color that can handle a Texas summer.',
     summary:
       'Mulch holds moisture, keeps roots cooler and slows weeds. We weed and edge beds, lay mulch at the right depth, keep it off stems and trunks, and plant seasonal color suited to the light each bed gets.',
-    image: { src: pexels(7728082), alt: 'Gloved hands firming soil around young plants set into a freshly prepared bed' },
-    detailImage: { src: pexels(186077), alt: 'Two-storey house at dusk with a lawn and planted foundation beds lit by porch lights' },
+    image: { src: pexels(6414145), alt: 'Dense flower bed of orange and yellow blooms with green foliage' },
+    detailImage: { src: pexels(8031890), alt: 'White single-storey house with a broad green lawn and freshly mulched foundation beds' },
     cadence: 'Mulch once or twice a year, with bed weeding monthly or added to weekly service',
     includes: [
       'Hand-weeding and removal of root runners from beds',
@@ -195,8 +195,8 @@ export const services = [
     lede: 'Spring scalping, fall leaf removal and storm cleanup that reset the whole property in a single visit.',
     summary:
       'North Texas yards take a beating: hard freezes, spring hail, summer wind and oak leaves in late fall. A cleanup visit clears debris, cuts back dead growth and readies the lawn for the next season.',
-    image: { src: pexels(9620215), alt: 'Worker in a red jacket using a backpack blower to clear fallen leaves from a yard' },
-    detailImage: { src: pexels(20805905), alt: 'Leaves flying from a blower as a worker clears a wooded garden' },
+    image: { src: pexels(7854124), alt: 'Two people raking fallen leaves on a shaded green lawn beneath large trees' },
+    detailImage: { src: pexels(9029162), alt: 'Worker in orange workwear trimming grass across a large open lot lined with trees' },
     cadence: 'Spring (late February to March), fall (November to December), and on call after storms',
     includes: [
       'Spring scalping of Bermuda lawns once the risk of a hard freeze has passed',

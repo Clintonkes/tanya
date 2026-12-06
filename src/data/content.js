@@ -9,32 +9,27 @@ import { site } from '@/config/site';
 
 /* ── Shared imagery ──────────────────────────────────────────────────────── */
 export const photos = {
-  hero: { src: pexels(259588), alt: 'Stone-fronted house set back behind a broad, even lawn and a curving driveway' },
-  mowerLow: { src: pexels(6728926), alt: 'Low view of a mower crossing sunlit grass, the operator’s legs and boots in frame' },
-  prairie: { src: pexels(2042161), alt: 'Sun setting over rolling pasture and a white barn behind a wooden fence' },
-  pool: { src: pexels(8143675), alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house' },
-  consult: { src: pexels(7728078), alt: 'Two people talking in a back yard, one pointing out a spot across the lawn' },
-  fenceTrim: { src: pexels(1453499), alt: 'Man trimming grass along a fence line beside flowering shrubs' },
-  drive: { src: pexels(1974596), alt: 'Modern white house with a wide paved driveway framed by young trees and lawn' },
-  turf: { src: pexels(5231239), alt: 'Hand holding a small square of fresh turf over a green lawn' },
+  hero: { src: pexels(5178034), alt: 'Aerial view of a brick two-storey home with a manicured lawn, planted beds and a curving front walk' },
+  about: { src: pexels(33123333), alt: 'Lawn care worker in a work jacket and boots using a string trimmer in a green yard' },
+  aboutInset: { src: pexels(12142540), alt: 'Hands using green pruning shears to trim a small shrub' },
 };
 
 /* ── Gallery ─────────────────────────────────────────────────────────────── */
 export const galleryCategories = ['All', 'Mowing', 'Shrubs', 'Beds', 'Cleanups'];
 
 export const gallery = [
-  { id: 'stripes', src: pexels(280222), category: 'Mowing', title: 'Two-direction stripe, front lawn', alt: 'Bright, evenly striped front lawn in front of a white house under a blue sky' },
-  { id: 'stone', src: pexels(259588), category: 'Mowing', title: 'Wide frontage, curving drive', alt: 'Stone-fronted house set back behind a broad, even lawn and a curving driveway' },
-  { id: 'hedge', src: pexels(38936349), category: 'Shrubs', title: 'Hand-finished hedge face', alt: 'Gardener in workwear shaping a dense green hedge with long-handled shears' },
-  { id: 'planting', src: pexels(7728082), category: 'Beds', title: 'New bed, planted to plan', alt: 'Gloved hands firming soil around young plants set into a freshly prepared bed' },
-  { id: 'leaves', src: pexels(9620215), category: 'Cleanups', title: 'First fall leaf pass', alt: 'Worker in a red jacket using a backpack blower to clear fallen leaves from a yard' },
-  { id: 'pool', src: pexels(8143675), category: 'Mowing', title: 'Poolside lawn, specimen tree', alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house' },
-  { id: 'shears', src: pexels(38936344), category: 'Shrubs', title: 'Flat-top shear to a line', alt: 'Hands guiding orange-handled hedge shears across a flat-topped hedge' },
-  { id: 'dusk', src: pexels(186077), category: 'Beds', title: 'Foundation beds at dusk', alt: 'Two-storey house at dusk with a lawn and planted foundation beds lit by porch lights' },
-  { id: 'trim', src: pexels(1453499), category: 'Cleanups', title: 'Fence-line trim', alt: 'Man trimming grass along a fence line beside flowering shrubs' },
-  { id: 'mower', src: pexels(4162011), category: 'Mowing', title: 'Sharp blade, clean cut', alt: 'Red walk-behind mower resting on a dense, freshly cut lawn' },
-  { id: 'soil', src: pexels(1301856), category: 'Beds', title: 'Amending heavy clay', alt: 'Trowel lifting a scoop of dark, crumbly soil above a planted garden bed' },
-  { id: 'blower', src: pexels(20805905), category: 'Cleanups', title: 'Wooded-lot leaf removal', alt: 'Leaves flying from a blower as a worker clears a wooded garden' },
+  { id: 'aerial', src: pexels(5178034), category: 'Mowing', title: 'Front lawn and beds, from above', alt: 'Aerial view of a brick two-storey home with a manicured lawn, planted beds and a curving front walk' },
+  { id: 'rider', src: pexels(13630739), category: 'Mowing', title: 'Zero-turn on a wide lawn', alt: 'Operator on a red zero-turn riding mower cutting a lawn beside trees' },
+  { id: 'shears', src: pexels(5231138), category: 'Shrubs', title: 'Shaping by hand', alt: 'Gardener holding long-handled hedge shears against a leafy green shrub' },
+  { id: 'color', src: pexels(6414145), category: 'Beds', title: 'Heat-tough summer color', alt: 'Dense flower bed of orange and yellow blooms with green foliage' },
+  { id: 'rake', src: pexels(7854124), category: 'Cleanups', title: 'Fall leaf pass under the trees', alt: 'Two people raking fallen leaves on a shaded green lawn beneath large trees' },
+  { id: 'garage', src: pexels(12700439), category: 'Mowing', title: 'Clean frontage, edged drive', alt: 'Two-storey house with a garage, a concrete driveway and a trimmed front lawn' },
+  { id: 'hedge', src: pexels(7813043), category: 'Shrubs', title: 'Privacy hedge, cut to height', alt: 'Man raising a power hedge trimmer to cut the top of a tall green hedge' },
+  { id: 'rock', src: pexels(17278253), category: 'Beds', title: 'Boulder bed with perennials', alt: 'Pink and purple flowering plants growing between large stones in a garden bed' },
+  { id: 'trimmer', src: pexels(11400230), category: 'Mowing', title: 'String-trimmed edges', alt: 'Close view of a string trimmer cutting grass, clippings flying, worker in orange safety trousers' },
+  { id: 'ranch', src: pexels(8031890), category: 'Beds', title: 'Ranch home, fresh foundation beds', alt: 'White single-storey house with a broad green lawn and freshly mulched foundation beds' },
+  { id: 'mulch', src: pexels(4167967), category: 'Beds', title: 'Shredded mulch, laid fresh', alt: 'Close view of shredded wood mulch covering the ground' },
+  { id: 'field', src: pexels(9029162), category: 'Cleanups', title: 'Open-lot trim', alt: 'Worker in orange workwear trimming grass across a large open lot lined with trees' },
 ];
 
 /* ── Process ─────────────────────────────────────────────────────────────── */
@@ -161,8 +156,8 @@ export const posts = [
     date: '2026-02-16',
     read: '6 min read',
     tag: 'Spring',
-    image: pexels(4162011),
-    alt: 'Red walk-behind mower resting on a dense, freshly cut lawn',
+    image: pexels(14505857),
+    alt: 'Man pushing a walk-behind mower across a lawn in a planted back garden',
     body: [
       { t: 'p', text: 'Every spring, Bermuda lawns across Fort Worth come out of winter straw-colored and matted. Underneath that brown layer, the grass is waiting for warm soil and sunlight. Scalping means mowing the dormant lawn much lower than usual and bagging the debris. It removes that brown blanket so the sun warms the soil sooner, and the lawn greens up evenly and early.' },
       { t: 'h2', text: 'Which lawns to scalp' },
@@ -187,8 +182,8 @@ export const posts = [
     date: '2026-06-08',
     read: '7 min read',
     tag: 'Summer',
-    image: pexels(8143675),
-    alt: 'Manicured lawn with a single young tree beside a swimming pool and brick house',
+    image: pexels(37720375),
+    alt: 'Garden sprinkler spraying water across a green lawn, droplets catching the sunlight',
     body: [
       { t: 'p', text: 'July and August decide which lawns survive in North Texas. Heat above 100°F, wind and clay soil that cracks when it dries all pull water out fast. The lawns that stay green are not always the ones that get the most water. They are the ones watered deeply, at the right time, with sprinklers that put the water where it is needed.' },
       { t: 'h2', text: 'How much: about an inch a week' },

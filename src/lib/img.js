@@ -1,8 +1,21 @@
-/** Pexels photo helpers. Only IDs verified to resolve are used on the site. */
-export const pexels = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
+import { routerBasename, SITE_URL } from './paths';
 
-const WIDTHS = [480, 800, 1200, 1600, 2200];
+/**
+ * Photos are Pexels images (free Pexels license) re-hosted on this site as
+ * WebP in public/images/<id>-<width>.webp, so they come from the same origin
+ * as the page and appear as it loads. To add a photo: download it, then
+ * export 640, 1024 and 1600 px wide WebP copies with those file names.
+ */
+export const pexels = (id) => String(id);
 
-export const sized = (src, w) => `${src}?auto=compress&cs=tinysrgb&w=${w}`;
+export const WIDTHS = [640, 1024, 1600];
 
-export const srcSet = (src) => WIDTHS.map((w) => `${sized(src, w)} ${w}w`).join(', ');
+/** Site-root path that works at the domain root and under /tanya/ on github.io. */
+const root = routerBasename === '/' ? '' : routerBasename;
+
+export const sized = (id, w) => `${root}/images/${id}-${w}.webp`;
+
+export const srcSet = (id) => WIDTHS.map((w) => `${sized(id, w)} ${w}w`).join(', ');
+
+/** Absolute URL for Open Graph images. */
+export const absoluteImage = (id, w = 1600) => `${SITE_URL}/images/${id}-${w}.webp`;

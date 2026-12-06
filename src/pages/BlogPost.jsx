@@ -7,6 +7,7 @@ import { PageHero } from '@/components/ui';
 import { postBySlug, posts } from '@/data/content';
 import { services } from '@/data/services';
 import { formatDate } from '@/lib/date';
+import { absoluteImage } from '@/lib/img';
 import { absoluteUrl, SITE_URL } from '@/lib/paths';
 import { site } from '@/config/site';
 
@@ -51,7 +52,7 @@ export default function BlogPost() {
   const post = postBySlug(slug);
   if (!post) return <NotFound />;
   const other = posts.find((p) => p.slug !== post.slug);
-  const img = `${post.image}?auto=compress&cs=tinysrgb&w=1200`;
+  const img = absoluteImage(post.image);
   const related = (RELATED[post.slug] || []).map((s) => services.find((x) => x.slug === s)).filter(Boolean);
 
   return (

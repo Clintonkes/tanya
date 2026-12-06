@@ -29,8 +29,8 @@ const sections = [
         <p>Your name, how you would like us to reply (email or phone), the reason you are writing and your message.</p>
         <h3>Technical information</h3>
         <p>
-          Our hosting provider may keep standard server logs, such as IP address, browser type and pages requested, for security and reliability. Fonts load from Google Fonts
-          and photographs from Pexels, and both receive your IP address when your browser requests those files.
+          Our hosting provider may keep standard server logs, such as IP address, browser type and pages requested, for security and reliability. Fonts load from Google
+          Fonts, which receives your IP address when your browser requests them. Photographs are served from this website.
         </p>
       </>
     ),

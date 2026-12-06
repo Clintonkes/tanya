@@ -8,7 +8,20 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="preconnect" href="https://images.pexels.com" />
+    <script>
+      // Home page only: start the hero photo download before the app's JavaScript runs.
+      (function (l) {
+        var p = l.pathname.replace(/\/+$/, '');
+        if ((p === '' || p.toLowerCase() === '/tanya') && l.search.charAt(1) !== '/') {
+          var u = (p ? p : '') + '/images/5178034-';
+          var k = document.createElement('link');
+          k.rel = 'preload'; k.as = 'image'; k.setAttribute('fetchpriority', 'high'); k.href = u + '1024.webp';
+          k.setAttribute('imagesrcset', [640, 1024, 1600].map(function (w) { return u + w + '.webp ' + w + 'w'; }).join(', '));
+          k.setAttribute('imagesizes', '(min-width:1024px) 50vw, 100vw');
+          document.head.appendChild(k);
+        }
+      })(window.location);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />

@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Phone, Quote as QuoteIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import { AccordionItem, CtaBand, Placeholder, Reveal, SectionHead, ServiceIcon, TrustBar } from '@/components/ui';
 import { site } from '@/config/site';
 import { services } from '@/data/services';
-import { faqGroups, gallery, lawnYear, photos, process, testimonials } from '@/data/content';
+import { faqGroups, gallery, lawnYear, photos, process } from '@/data/content';
 import { useOpenNow } from '@/lib/hooks';
 
 function Hero() {
@@ -195,33 +195,6 @@ function GalleryTeaser() {
   );
 }
 
-function Reviews() {
-  return (
-    <section aria-labelledby="reviews-title" className="frame grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
-      <div className="lg:col-span-4">
-        <SectionHead id="reviews-title" tag="Client reviews" title="In their own words." lede="We only publish reviews from real clients, with their permission. Until verified reviews are in, these spaces are clearly marked." />
-        <Link to="/testimonials" className="link mt-8 inline-block">Read all reviews</Link>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-        {testimonials.slice(0, 2).map((t, i) => (
-          <Reveal as="figure" key={t.id} delay={i * 90} className="ticket relative flex flex-col bg-paper p-8">
-            <QuoteIcon className="h-8 w-8 text-ember" strokeWidth={1.5} aria-hidden="true" />
-            <blockquote className="mt-5 flex-1 font-display text-[1.2rem] font-medium leading-snug text-ink/70">{t.quote}</blockquote>
-            <div className="perf my-6" aria-hidden="true" />
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[0.9rem]">
-              <span>
-                <span className="block font-semibold">{t.name}</span>
-                <span className="text-sage">{t.area} · {t.service}</span>
-              </span>
-              {t.placeholder && <Placeholder>Placeholder review</Placeholder>}
-            </figcaption>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function FaqTeaser() {
   const picks = [faqGroups[1].items[0], faqGroups[1].items[1], faqGroups[0].items[1], faqGroups[2].items[0]];
   return (
@@ -264,7 +237,6 @@ export default function Home() {
       <Process />
       <LawnYear />
       <GalleryTeaser />
-      <Reviews />
       <FaqTeaser />
       <CtaBand title="Let’s get your lawn on a schedule." text="Send a few details and you’ll have a written quote within one business day. No pressure, no obligation." />
     </>
